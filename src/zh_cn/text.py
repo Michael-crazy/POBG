@@ -38,9 +38,9 @@ BUILD_TOOLS = {
     "pob_title": "{name}（POBG）",
     "level_word": "等级",
     "after_stage": "要到 {stage} 之后才点得到：该阶段的天赋点已用完",
-    "pob_stage": ("阶段 {name}：角色等级 {level}，天赋点 {passive_points} 点（其中任务 {quest_passive_points} 点），"
+    "pob_stage": ("阶段 {name}：角色等级 {level}，天赋点 {passive_points} 点（其中使命 {quest_passive_points} 点），"
                   "升华点 {ascendancy_points} 点，技能宝石最高 {skill_gem_level} 级，辅助宝石最高第 {support_gem_tier} 阶，"
-                  "辅助插槽 {support_sockets} 个，任务精魂 {quest_spirit}。导入码含 {trees} 个天赋树，每个阶段一个"
+                  "辅助插槽 {support_sockets} 个，使命精魂 {quest_spirit}。导入码含 {trees} 个天赋树，每个阶段一个"
                   "（PoB：天赋页上方的天赋树列表）；技能与装备是本阶段的，较早阶段天赋树的属性点也按这些技能与装备的需求分配。"),
     "pob_stage_gear": "装备词缀按 {level} 级物品能出的最高阶上限写入：这是该阶段的目标，不是实际会出现的数值（词缀是随机的）。",
     "pob_notes": ("由 POBG 根据 poe2db 与 PathOfBuilding-PoE2 资料生成（天赋树 {tree}），{date}。\n"
@@ -67,7 +67,7 @@ BUILD_TOOLS = {
     "pob_short": ("{attribute}：宝石与装备需要 {need}，目前 {have}；还差 {gap}，要靠装备或更多天赋补足。"
                   "只计入固定属性，不含百分比提高与需求降低。"),
     "pob_spirit": "精魂：常驻技能与其辅助宝石共保留 {need}，角色只有 {have}，还差 {gap}。请拿掉一个常驻技能或会保留精魂的"
-                  "辅助宝石，或从装备取得精魂。计入任务奖励、权杖的精魂与固定精魂，不含百分比提高。",
+                  "辅助宝石，或从装备取得精魂。计入使命奖励、权杖的精魂与固定精魂，不含百分比提高。",
     "pob_config_on": "PoB 配置已开启（每一项都依据本流派自己的宝石、天赋或装备）：{names}。PoB 的伤害按这些状态计算。",
     "pob_config_none": "本流派没有任何 PoB 配置项的依据：伤害按无任何状态计算。",
     "pob_config_off": "按指定不写入 PoB 配置：伤害按无任何状态计算。",
@@ -82,7 +82,7 @@ BUILD_TOOLS = {
         "conditionEnemyLightningExposure": "闪电曝露", "conditionEnemyColdExposure": "冰霜曝露",
         "conditionEnemyFireExposure": "火焰曝露"},
     "pob_spirit_unknown": "{names} 保留的精魂未计入：资料中是随宝石等级变化的范围（召唤物技能）或没有记载。请在 PoB 确认精魂。",
-    "pob_spirit_quests": "精魂已计入所有精魂任务奖励（与 PoB 默认相同）；游戏中它们分别在区域等级 {levels} 取得。",
+    "pob_spirit_quests": "精魂已计入所有精魂使命奖励（与 PoB 默认相同）；游戏中它们分别在区域等级 {levels} 取得。",
     "pob_level_low": "这条路线用了 {points} 点天赋，需要 {needed} 级；导入码按指定设为 {level} 级。",
     "pob_no_attribute": "路线上的 {count} 个属性天赋点在 PoB 中选定属性前不提供任何属性（技能宝石没有指出属性；"
                         "可传入 `attribute`）。",
@@ -100,10 +100,10 @@ CAMPAIGN = {
     "NOT_IN_DATA": [
         "头目的机制与打法（区域攻略以外）：本机资料没有。",
         "掉落几率：未切割的宝石与工匠石从其掉落等级起随机掉落；上限表示到此时可能掉落的，不代表角色一定已取得。",
-        "装备上的精魂（权杖、项链、胸甲）不计入阶段总数，只计任务奖励的精魂。",
+        "装备上的精魂（权杖、项链、胸甲）不计入阶段总数，只计使命奖励的精魂。",
         "玩家实际到达的角色等级取决于玩法；`level` 是该阶段最高的区域等级。",
     ],
-    "LIMIT_NOTES": ("天赋点：等级点数（等级 − 1）加上到此为止的任务点数；PoB 把任务点数同时算作天赋点与武器切换点，"
+    "LIMIT_NOTES": ("天赋点：等级点数（等级 − 1）加上到此为止的使命点数；PoB 把使命点数同时算作天赋点与武器切换点，"
                     "PoB 没有放进任何章节的奖励（尾声）计入最后一章。"
                     "宝石等级：该等级可用的最高等级；技能与精魂宝石的阶级，以该宝石等级所需的角色等级起算。"
                     "辅助宝石阶级：到此区域等级会掉落的最高未切割的辅助宝石等级。"
