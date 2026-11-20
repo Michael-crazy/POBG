@@ -524,7 +524,7 @@ def _lang(lang: str | None) -> str | None:
     if lang is None or lang == "":
         return None
     _cap(lang, "lang")
-    normalised = lang.strip().lower()
+    normalised = zh_cn.lang(lang.strip().lower())
     if normalised not in LANGS:
         raise BadArgument(f"lang must be one of {LANGS}, not {lang!r}")
     return normalised

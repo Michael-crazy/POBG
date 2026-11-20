@@ -55,7 +55,7 @@ MAX_ITEM_LEVEL_KEYWORD = "CurrencyMaximumItemLevel"
 STACK_VALUE = re.compile(r"^\d+\s*/\s*(\d+)$")
 LIMIT_LABELS = ("Limited to", "限制")
 FIRST_NUMBER = re.compile(r"\d+")
-REQUIRED_LEVEL = re.compile(r"(?:Level|等級)\s*(\d+)")
+REQUIRED_LEVEL = re.compile(r"(?:Level|等級|等级)\s*(\d+)")
 
 Fetcher = Callable[[str], str]
 

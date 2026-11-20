@@ -21,7 +21,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from src import __version__
+from src import __version__, zh_cn
 from src.tools.build_tools import BuildTools
 from src.tools.build_workflow import (
     SERVER_INSTRUCTIONS,
@@ -32,6 +32,7 @@ from src.tools.build_workflow import (
 )
 from src.tools.lookup import LookupFailed, LookupService, answer_lang
 from src.tools.maintenance import DEFAULT_MAX_GEMS, DataMaintenance
+from src.zh_cn import text as zh_cn_text
 
 # ---------------------------------------------------------------------------
 # CONSTANTS
@@ -100,8 +101,11 @@ def _user_errors(fn):
     """Turn lookup errors into ToolError so their message (hints included) reaches the model."""
     @functools.wraps(fn)
     def wrapper(*args, **kwargs):
+        refused = zh_cn.refuse(fn.__name__)
+        if refused:
+            raise ToolError(refused)
         try:
-            return fn(*args, **kwargs)
+            return zh_cn.present(fn(*args, **kwargs))
         except LookupFailed as exc:
             raise ToolError(str(exc)) from exc
     return wrapper
@@ -464,6 +468,9 @@ def update(scope: str = "", names: str = "") -> str:
     passives, items, glossary, ninja, campaign, currency or atlas. names: optional gem names or item
     classes, comma-separated."""
     return update_prompt_text(scope, names)
+
+
+zh_cn_text.install(server)
 
 
 def main() -> None:

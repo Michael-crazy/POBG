@@ -51,10 +51,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 CACHE_DIR = BASE_DIR / "output" / "cache" / "atlas"
 SOURCE = "atlas"
 LANGS = ("en", "zh-tw")
-TIER_IN_NAME = re.compile(r"(?:Tier|階級)\s*(\d+)")
+TIER_IN_NAME = re.compile(r"(?:(?:Tier|階級)\s*|(?=\d+\s*阶))(\d+)")      # /cn/: "引路石（ 1 阶）"
 FIRST_NUMBER = re.compile(r"-?\d+")
 MINUS_SIGNS = str.maketrans({"−": "-", "–": "-", "—": "-"})      # poe2db may print a typographic minus
-AFFIX_WORDS = {"prefix": "prefix", "suffix": "suffix", "前綴": "prefix", "後綴": "suffix"}
+AFFIX_WORDS = {"prefix": "prefix", "suffix": "suffix", "前綴": "prefix", "後綴": "suffix",
+               "前缀": "prefix", "后缀": "suffix"}
 LINE_BREAK = "\n"
 
 Fetcher = Callable[[str], str]
