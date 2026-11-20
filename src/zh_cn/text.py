@@ -178,7 +178,8 @@ def install(server=None) -> None:
     currency.CATEGORY_WORDS.update(CURRENCY["CATEGORY_WORDS"])
     currency.NOT_IN_DATA[zh_cn.SLOT] = CURRENCY["NOT_IN_DATA"]
     currency.ESSENCE_NOTE[zh_cn.SLOT] = CURRENCY["ESSENCE_NOTE"]
-    build_workflow.LANGUAGE_NAMES[zh_cn.SLOT] = "Simplified Chinese (简体中文)"
+    for code in (zh_cn.SLOT, *zh_cn.LANG_ALIASES):    # build_guide looks the name up by the code as given
+        build_workflow.LANGUAGE_NAMES[code] = "Simplified Chinese (简体中文)"
     for name in ("BUILD_WORKFLOW", "SERVER_INSTRUCTIONS"):
         setattr(build_workflow, name, describe(getattr(build_workflow, name)))
     if server is not None:
