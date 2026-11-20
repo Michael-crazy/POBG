@@ -15,10 +15,12 @@ import re
 
 from src import zh_cn
 
-# Game terms used in the wording below, each found in the Simplified Chinese data (see the test).
+# Game terms used in the wording below, each found in the Simplified Chinese data (see the test), and the
+# ones read from a poe2db /cn/ page's text instead (not in the collected fields).
+PAGE_TERMS = {"舆图": "https://poe2db.tw/cn/Waystones (舆图天赋树, 2026-11-21)"}
 GAME_TERMS = (
     "天赋", "升华", "技能宝石", "辅助宝石", "精魂", "未切割的辅助宝石", "工匠石", "权杖", "项链", "胸甲", "护符", "药剂",
-    "腰带", "珠宝", "符文", "灵魂核心", "插槽", "品质", "引路石", "舆图", "亵渎", "精髓", "催化剂", "预兆", "通货",
+    "腰带", "珠宝", "符文", "灵魂核心", "插槽", "品质", "引路石", "石板", "亵渎", "精华", "催化剂", "预兆", "通货",
     "区域等级", "抗性", "生命", "魔力", "属性", "暴击球", "狂怒球", "耐力球", "感电", "点燃", "冰缓", "冰冻", "流血",
     "中毒", "致盲", "丝克玛试炼", "力量", "敏捷", "智慧",
 )
@@ -116,7 +118,7 @@ ATLAS = {
     "NOT_IN_DATA": ["某个词缀让地图对这个流派有多难：没有计算，只有词缀写了什么。",
                     "各区域等级的怪物伤害与生命、地图头目与巅峰头目：本机资料没有。",
                     "T16 引路石怎么取得：本机资料没有。",
-                    "舆图天赋、碑牌与亵渎引路石词缀：未收集。"],
+                    "舆图天赋、石板与亵渎引路石词缀：未收集。"],
     "TIER_NAME": "地图（阶级 {tier}）",
     "TIER_WORDS": re.compile(r"^(?:(?:t|tier|maps?\s*t?|map\s*tier|階級|阶级|地圖|地图)\s*(\d+)|第\s*(\d+)\s*[階阶])$"),
 }
@@ -133,13 +135,13 @@ SEARCH_STRING = {
 }
 
 CURRENCY = {
-    "CATEGORY_WORDS": {"通货": "currency", "可堆叠通货": "currency", "精髓": "essence", "催化剂": "catalyst",
+    "CATEGORY_WORDS": {"通货": "currency", "可堆叠通货": "currency", "精华": "essence", "催化剂": "catalyst",
                        "预兆": "omen", "符文": "augment", "灵魂核心": "augment"},
     "NOT_IN_DATA": ["价格与兑换比例：未收集。",
                     "掉落来源与几率：本机资料没有。drop_level 是 poe2db 的 DropLevel，即可能掉落的最低区域等级；"
                     "只来自特定内容（联盟机制、头目、商人）的物品，这个值可能很低。",
                     "制作步骤与策略：本机资料没有，只有每个通货的效果。"],
-    "ESSENCE_NOTE": "这个精髓在各装备类别保证的词缀，用 modifiers_for 查（item：装备类别，group：{group}）。",
+    "ESSENCE_NOTE": "这个精华在各装备类别保证的词缀，用 modifiers_for 查（item：装备类别，group：{group}）。",
 }
 
 # Words in POBG's English and Chinese descriptions that name the Chinese slot.
