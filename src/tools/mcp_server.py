@@ -263,13 +263,27 @@ def export_pob(class_name: str, targets: list[str] | None = None, skills: list[s
                                       stage=stage)
     if assistant_pob.available():
         try:
-            result["pob_numbers"] = assistant_pob.calculate_xml(decode_code(result["code"]))
+            result["pob_numbers"] = _skill_names(assistant_pob.calculate_xml(decode_code(result["code"])))
         except assistant_pob.EngineFailed as exc:
             result["pob_numbers"] = {"error": str(exc)}
     return result
 
 
 # The next two exist only with the PoE2 Build Assistant's PoB engine (src/assistant_pob.py).
+def _skill_names(numbers: dict) -> dict:
+    """The engine names skills in English; add each one's Chinese name from the data (name_zh_tw)."""
+    skill = numbers.get("skill") or {}
+    for key in ("main_skill", "minion_skill"):
+        if skill.get(key):
+            try:
+                hits = service().lookup_entity(skill[key], limit=3)["hits"]
+            except LookupFailed:
+                hits = []
+            exact = next((h for h in hits if h.get("match_type") == "exact" and "gem" in str(h.get("kind"))), None)
+            skill[f"{key}_zh_tw"] = exact.get("name_zh_tw") if exact else None
+    return numbers
+
+
 def pob_current_build() -> dict:
     """DPS, TotalEHP (PoB's effective hit pool), Life, Energy Shield, Mana, resistances (with their
     maximum and overcap) and attribute needs of the build the player has open in Path of Building
@@ -278,7 +292,7 @@ def pob_current_build() -> dict:
     shows them: DPS is the main skill's (a minion's when it summons one), not Full DPS. Use it for
     "my build's DPS / resistances"."""
     try:
-        return assistant_pob.current_build()
+        return _skill_names(assistant_pob.current_build())
     except assistant_pob.EngineFailed as exc:
         raise ToolError(str(exc)) from exc
 
@@ -292,7 +306,7 @@ def pob_calculate(code: str) -> dict:
     except BadCode as exc:
         raise ToolError(f"not a PoB build code: {exc}") from exc
     try:
-        return assistant_pob.calculate_xml(xml)
+        return _skill_names(assistant_pob.calculate_xml(xml))
     except assistant_pob.EngineFailed as exc:
         raise ToolError(str(exc)) from exc
 

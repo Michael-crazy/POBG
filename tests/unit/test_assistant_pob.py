@@ -106,7 +106,9 @@ def test_export_adds_pob_numbers_and_the_tools_answer(engine):
     from src.tools.pob_export import encode_code
     code = encode_code("<PathOfBuilding2><Skill nameSpec='Fireball'/></PathOfBuilding2>")
     assert mcp_server.pob_calculate(code)["metrics"]["TotalEHP"] == 5400
-    assert mcp_server.pob_current_build()["build"]["source"] == "live"
+    current = mcp_server.pob_current_build()
+    assert current["build"]["source"] == "live"
+    assert current["skill"]["main_skill_zh_tw"] == "火球"       # from the data, not the engine
     with pytest.raises(Exception, match="not a PoB build code"):
         mcp_server.pob_calculate("not a code")
     listed = subprocess.run([sys.executable, "-c", f"import sys; sys.path.insert(0, {str(ROOT)!r}); import json, src.tools.mcp_server as m; "
