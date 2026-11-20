@@ -149,6 +149,12 @@ _DESCRIBE = (("繁體中文", "简体中文"), ("Traditional Chinese", "Simplifi
              ("zh-TW", "zh-CN"))
 
 
+# Gem records, tags and effect lines are English only (as in the Traditional Chinese setup).
+TERMS_RULE = (" Chinese game terms: use only the Chinese names the tools return (name_zh_cn, keyword and item "
+              "names, modifier and passive lines); where the data has no Chinese name (gem tags, gem effect lines), "
+              "keep the English term rather than translating it.")
+
+
 def describe(text: str) -> str:
     for old, new in _DESCRIBE:
         text = text.replace(old, new)
@@ -183,9 +189,10 @@ def install(server=None) -> None:
     for code in (zh_cn.SLOT, *zh_cn.LANG_ALIASES):    # build_guide looks the name up by the code as given
         build_workflow.LANGUAGE_NAMES[code] = "Simplified Chinese (简体中文)"
     for name in ("BUILD_WORKFLOW", "SERVER_INSTRUCTIONS"):
-        setattr(build_workflow, name, describe(getattr(build_workflow, name)))
+        setattr(build_workflow, name, describe(getattr(build_workflow, name)) + TERMS_RULE)
     if server is not None:
         _describe_server(server)
+        server._lowlevel_server.instructions = (server._lowlevel_server.instructions or "") + TERMS_RULE
 
 
 def _describe_server(server) -> None:

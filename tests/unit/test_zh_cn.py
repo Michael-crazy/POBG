@@ -72,10 +72,13 @@ def test_nothing_changes_when_not_active(tmp_path):
 
 def test_answers_name_the_slot_zh_cn(cn):
     result = {"name_zh_tw": "火球术", "lang": "zh-tw", "sources": [{"label": "poe2db (zh-TW)", "url": "u"}],
-              "rows": [("zh-tw", {"stats_zh_tw": ["a"]})], "count": 3}
+              "rows": [("zh-tw", {"stats_zh_tw": ["a"]})], "count": 3,
+              "url_zh_tw": "https://poe2db.tw/tw/Fireball", "md": "[火球](https://poe2db.tw/tw/Fireball)"}
     assert zh_cn.present(result) == {"name_zh_cn": "火球术", "lang": "zh-cn",
                                      "sources": [{"label": "poe2db (zh-CN)", "url": "u"}],
-                                     "rows": [("zh-cn", {"stats_zh_cn": ["a"]})], "count": 3}
+                                     "rows": [("zh-cn", {"stats_zh_cn": ["a"]})], "count": 3,
+                                     "url_zh_cn": "https://poe2db.tw/cn/Fireball",
+                                     "md": "[火球](https://poe2db.tw/cn/Fireball)"}
     assert zh_cn.lang("zh-cn") == zh_cn.lang("zh-hans") == "zh-tw"
     assert "POBG_ZH=cn" in zh_cn.refuse("update_data") and zh_cn.refuse("get_gem") is None
 

@@ -32,6 +32,7 @@ SLOT = "zh-tw"                           # the language code the rest of POBG us
 LANG_ALIASES = ("zh-cn", "zh-hans", "zh_cn", "cn", "zh")
 _FIELD_RE = re.compile(r"_zh_tw$")
 _LABELS = {"poe2db (zh-TW)": "poe2db (zh-CN)", "zh-TW": "zh-CN"}
+_TW_PAGE, _CN_PAGE = "https://poe2db.tw/tw/", "https://poe2db.tw/cn/"   # records shared with the tw data (gems)
 
 
 def active() -> bool:
@@ -122,7 +123,7 @@ def _rename(value):
     if isinstance(value, str):
         if value == SLOT:
             return "zh-cn"
-        return _LABELS.get(value, value)
+        return _LABELS.get(value, value).replace(_TW_PAGE, _CN_PAGE)
     return value
 
 
