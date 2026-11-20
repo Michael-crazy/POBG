@@ -275,12 +275,17 @@ def file_lock(path: Path):
 if os.name == "nt":
     import msvcrt
 
+    # msvcrt locks a byte range and blocks every other handle from reading it, so the lock sits past
+    # the "pid time" line: another process (or a person) can still read who holds it.
+    _LOCK_OFFSET = 1 << 30
+
     def _lock_fd(fd: int) -> None:
-        os.lseek(fd, 0, os.SEEK_SET)
+        os.lseek(fd, _LOCK_OFFSET, os.SEEK_SET)
         msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+        os.lseek(fd, 0, os.SEEK_SET)
 
     def _unlock_fd(fd: int) -> None:
-        os.lseek(fd, 0, os.SEEK_SET)
+        os.lseek(fd, _LOCK_OFFSET, os.SEEK_SET)
         msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
 else:
     import fcntl

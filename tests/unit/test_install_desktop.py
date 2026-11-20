@@ -13,6 +13,14 @@ OTHER = {"command": "node", "args": ["server.js"], "env": {"API_KEY": "sk-secret
 EXISTING = {"mcpServers": {"other": OTHER}, "preferences": {"theme": "dark"}, "coworkUserFilesPath": "C:\\Users\\x"}
 
 
+def symlink_or_skip(link: Path, target: Path) -> None:
+    """Windows creates symbolic links only with Developer Mode or administrator rights."""
+    try:
+        link.symlink_to(target)
+    except OSError as exc:
+        pytest.skip(f"symbolic links are not available here ({exc})")
+
+
 @pytest.fixture
 def setup(tmp_path):
     """A Claude folder, a fake uv and a project folder whose names hold spaces."""
@@ -223,12 +231,12 @@ def test_uv_missing_is_an_error_before_anything_is_written(setup, capsys):
 
 
 def test_uv_is_taken_from_path_when_uv_run_did_not_name_it(setup, capsys):
-    uv = setup["uv"].with_name("uv")
+    uv = setup["uv"] if os.name == "nt" else setup["uv"].with_name("uv")   # Windows finds uv.exe (PATHEXT)
     uv.write_text("#!/bin/sh\n")
     uv.chmod(0o755)
     env = {"APPDATA": setup["env"]["APPDATA"], "PATH": str(uv.parent), "UV": str(setup["root"] / "gone")}
     code, out = run(setup, capsys, env=env)
-    assert code == 0 and out["server"]["command"] == str(uv.absolute())
+    assert code == 0 and os.path.normcase(out["server"]["command"]) == os.path.normcase(str(uv.absolute()))
 
 
 def test_uv_keeps_the_stable_link_and_not_the_versioned_file_behind_it(setup, capsys, tmp_path):
@@ -238,7 +246,7 @@ def test_uv_keeps_the_stable_link_and_not_the_versioned_file_behind_it(setup, ca
     versioned.chmod(0o755)
     stable = tmp_path / "homebrew bin" / "uv"
     stable.parent.mkdir()
-    stable.symlink_to(versioned)
+    symlink_or_skip(stable, versioned)
     appdata = setup["env"]["APPDATA"]
     code, out = run(setup, capsys, env={"APPDATA": appdata, "PATH": str(stable.parent), "UV": str(versioned)})
     assert code == 0 and out["server"]["command"] == str(stable)        # uv run named the file; PATH has the link
@@ -293,7 +301,7 @@ def test_a_linked_config_keeps_its_link_and_the_target_is_updated(setup, capsys,
     target.parent.mkdir()
     target.write_text(json.dumps(EXISTING), encoding="utf-8")
     target.chmod(0o640)
-    setup["config"].symlink_to(target)
+    symlink_or_skip(setup["config"], target)
     code, out = run(setup, capsys)
     assert code == 0 and setup["config"].is_symlink()
     assert json.loads(target.read_text(encoding="utf-8"))["mcpServers"]["pobg"] == entry(setup)
