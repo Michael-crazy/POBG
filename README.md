@@ -1,6 +1,6 @@
 # POBG — Path of Exile 2 data and build tools for AI assistants
 
-**English** | [繁體中文](README.zh-TW.md)
+**English** | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md)
 
 Ask your AI assistant about **Path of Exile 2** (in English or Traditional Chinese) and get
 answers taken from real game data, with a link to where each fact came from and the date it
