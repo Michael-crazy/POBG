@@ -66,6 +66,8 @@ BUILD_WORKFLOW = """\
    stage's level as character_level: drop what is in `too_early` or move it to a later stage.
 4. For each entry in `unverified`: drop the name, or replace it from its `suggestions` or a new search.
    Call verify_build again with the final list. Do this at most twice; after that, drop what is still unverified.
+   A gem whose `pob` says main_skill false cannot be a skill group's skill in Path of Building, and one
+   whose `pob` says known false is not in the Path of Building version the code is for: choose others.
 5. Call path_to with the class (or ascendancy) and the verified passives. State the points it reports
    against the limits; when `over` is true, drop the passives with the largest `added_points` and call it again.
    For a staged build list the targets most important first and pass by_stage=true: `stages` gives

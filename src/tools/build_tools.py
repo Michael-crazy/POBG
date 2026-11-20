@@ -19,6 +19,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
+from src import pob_gems
 from src.catalog.entity_index import PASSIVE_TYPE_TO_KIND, make_aliases
 from src.catalog.spec import GEM_KINDS, ITEM_KINDS
 from src.scrapers.common import clean_text
@@ -554,6 +555,10 @@ class BuildTools:
         fact = {"input": name_or_slug, **{k: record.get(k) for k in GEM_FACT_FIELDS}}
         fact["stats"] = _strings(record.get("extra_properties"))[:MAX_STAT_LINES]
         fact["name_zh_tw"] = entity.get("name_zh_tw")
+        pob = self._pob_check(record.get("name") or entity["name_en"], record.get("game_id"),
+                              entity["kind"] == "support_gem")
+        if pob is not None:
+            fact["pob"] = {k: pob[k] for k in ("known", "main_skill", "why_not")}
         fact["sources"] = _sources(record.get("source_url"), record.get("url_zh_tw"), record.get("fetched_at"))
         return fact
 
@@ -1378,8 +1383,13 @@ class BuildTools:
             return None
         if main["kind"] == "support_gem" or main["gem"] is None:
             reason = ("the gem before the colon is a support gem; it goes after a skill's colon"
-                      if main["kind"] == "support_gem" else f"{main['name']}: {NO_GAME_ID}")
+                      if main["kind"] == "support_gem" else f"{main['name']}: {_no_gem(main)}")
             not_exported.append({"input": entry, "expected": "skill gem", "reason": reason, "suggestions": []})
+            return None
+        if main["pob"] is not None and not main["pob"]["main_skill"]:
+            not_exported.append({"input": entry, "expected": "skill gem", "suggestions": [],
+                                 "reason": f"{main['name']} cannot be a group's skill in Path of Building "
+                                           f"({main['pob']['why_not']}); the whole group was left out"})
             return None
         since = self.campaign.earliest_level(main["record"], main["kind"]) if staged else None
         if since is not None and since > level:
@@ -1436,7 +1446,7 @@ class BuildTools:
         elif record["kind"] != "support_gem":
             reason = f"{record['name']} is not a support gem"
         elif record["gem"] is None:
-            reason = NO_GAME_ID
+            reason = _no_gem(record)
         elif allowed is not None and record["slug"] not in allowed:
             reason = f"{record['name']} cannot support {main['name']} in the local data"
         elif count >= most:
@@ -1457,11 +1467,19 @@ class BuildTools:
         english = record.get("name") or entity["name_en"]
         gem_id, variant = record.get("item_type"), record.get("game_id")
         has_ids = isinstance(gem_id, str) and gem_id and isinstance(variant, str) and variant
+        pob = self._pob_check(english, variant, entity["kind"] == "support_gem")
+        if pob is not None:             # the pinned PoB's own ids, or none when PoB lacks the gem
+            gem_id, variant, has_ids = pob.get("gem_id"), pob.get("variant_id"), pob["known"]
         colour = record.get("attribute_colour")
-        return {"slug": entity["slug"], "kind": entity["kind"], "name": english, "record": record,
+        return {"slug": entity["slug"], "kind": entity["kind"], "name": english, "record": record, "pob": pob,
                 "colour": colour if colour in ATTRIBUTES else None,
                 "gem": PobGem(name=english, gem_id=gem_id, variant_id=variant,
                               support=entity["kind"] == "support_gem") if has_ids else None}
+
+    def _pob_check(self, name: str, variant: str | None, support: bool) -> dict | None:
+        """What the pinned Path of Building makes of a gem (src/pob_gems.py), or None without its index."""
+        index = pob_gems.load(self.lookup.data_dir)
+        return index.check(name, variant, support) if index is not None else None
 
     def _support_slugs(self, skill_slug: str) -> set[str] | None:
         """Support gems that can support the skill; None when the knowledge graph is missing or
@@ -1588,6 +1606,12 @@ def _source_line(row: dict, lang: str) -> str:
     date = (row.get("fetched_at") or "")[:10]
     tail = text["fetched"].format(label=row["label"], date=date) if date else row["label"]
     return f"{' · '.join(links)} — {tail}"
+
+
+def _no_gem(record: dict) -> str:
+    """Why a verified gem cannot go into a PoB code."""
+    pob = record.get("pob")
+    return pob["why_not"] if pob is not None and not pob["known"] else NO_GAME_ID
 
 
 def _removed_name(entry: dict, text: dict) -> str:
