@@ -31,6 +31,7 @@ from pathlib import Path
 
 import networkx as nx
 
+from src import zh_cn
 from src.catalog.spec import GEM_KINDS, Spec, load_spec
 from src.scrapers.common import atomic_write_text, read_jsonl, slug_from_href
 
@@ -40,8 +41,8 @@ from src.scrapers.common import atomic_write_text, read_jsonl, slug_from_href
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = BASE_DIR / "data"
-GRAPH_PATH = BASE_DIR / "indexes" / "graph" / "knowledge_graph.json"
-GRAPHML_PATH = BASE_DIR / "indexes" / "graph" / "knowledge_graph.graphml"
+GRAPH_PATH = BASE_DIR / "indexes" / "graph" / zh_cn.graph_name("knowledge_graph.json")
+GRAPHML_PATH = BASE_DIR / "indexes" / "graph" / zh_cn.graph_name("knowledge_graph.graphml")
 MIN_COUNTS = {"gem": 900, "passive": 4000, "keyword": 300, "family": 1000, "class": 6}
 KEYWORDS_FILE = Path("kg") / "keywords.jsonl"
 STATS_FILE = Path("kg") / "passive_stats.jsonl"
@@ -208,7 +209,7 @@ def _add_zh_names(g: nx.MultiDiGraph, data_dir: Path, spec: Spec, keywords: list
 def _load_json(path: Path, default):
     if not path.exists():
         return default
-    return json.loads(path.read_text(encoding="utf-8"))
+    return zh_cn.load_json(path)
 
 
 def _check_dangling(g: nx.MultiDiGraph) -> None:

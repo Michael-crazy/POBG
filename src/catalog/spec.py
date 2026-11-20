@@ -8,6 +8,8 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from src import zh_cn
+
 # ---------------------------------------------------------------------------
 # CONSTANTS
 # ---------------------------------------------------------------------------
@@ -111,7 +113,7 @@ def load_spec(path: Path = SPEC_PATH) -> Spec:
         except json.JSONDecodeError as exc:
             raise ValueError(f"catalog spec {path} is not valid JSON: {exc}") from exc
     _validate(raw)
-    return Spec(raw)
+    return Spec(zh_cn.catalog(raw))
 
 
 def _validate(raw: dict) -> None:

@@ -17,6 +17,7 @@ from typing import Callable
 
 import networkx as nx
 
+from src import zh_cn
 from src.catalog.entity_index import PASSIVE_TYPE_TO_KIND, EntityIndex
 from src.catalog.spec import CAMPAIGN_KINDS, CURRENCY_KINDS, GEM_KINDS, ITEM_KINDS, Spec, load_spec
 from src.kg.build_graph import GRAPH_PATH, build_knowledge_graph, load_graph
@@ -437,7 +438,7 @@ class LookupService:
                   "(run python -m src.scrapers.collect_passives)", file=sys.stderr)
             return None
         try:
-            doc = json.loads(path.read_text(encoding="utf-8"))
+            doc = zh_cn.load_json(path)
         except (OSError, ValueError) as exc:
             print(f"[WARN] {path.name} unreadable ({type(exc).__name__}); class names are matched in English only",
                   file=sys.stderr)

@@ -21,6 +21,7 @@ import json
 import re
 import threading
 
+from src import zh_cn
 from src.catalog.spec import INTERLUDE_STAGE
 from src.scrapers.common import clean_text, read_jsonl
 from src.tools.atlas import NOT_IN_DATA as ATLAS_NOT_IN_DATA
@@ -127,7 +128,7 @@ class CampaignLookup:
                 stages = sorted(read_jsonl(paths["stages"]), key=lambda s: s["order"])
                 areas = {a["slug"]: a for a in read_jsonl(paths["areas"])}
                 quests = {q["slug"]: q for q in read_jsonl(paths["quests"])}
-                rules = json.loads(paths["rules"].read_text(encoding="utf-8"))
+                rules = zh_cn.load_json(paths["rules"])
             except (ValueError, KeyError, TypeError, OSError) as exc:
                 raise ServiceUnavailable(f"the campaign data is unreadable ({type(exc).__name__}); "
                                          "update it with update_data scope campaign") from exc

@@ -15,6 +15,7 @@ import json
 import re
 import threading
 
+from src import zh_cn
 from src.scrapers.collect_items import modifier_template as template
 from src.scrapers.common import clean_text, read_jsonl
 from src.tools.lookup import BadArgument, LookupService, ServiceUnavailable, _cap, _limit, _sources, is_cjk
@@ -62,7 +63,7 @@ class AtlasLookup:
             if not all(p.exists() for p in paths):
                 raise ServiceUnavailable(REBUILD_HINT)
             try:
-                atlas = json.loads(paths[0].read_text(encoding="utf-8"))
+                atlas = zh_cn.load_json(paths[0])
                 mods = read_jsonl(paths[1])
                 _check_shape(atlas, mods)
             except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:

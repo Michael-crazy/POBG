@@ -1,0 +1,82 @@
+{
+  "_note": "Merged over src/catalog/poe2db_sources.json when POBG_ZH=cn: the Chinese slot (zh-tw) points at poe2db's Simplified Chinese pages (/cn/). Tab ids and words read from poe2db.tw/cn pages on 2026-11-21 (Skill_Gems, Spirit_Gems, Support_Gems, Keystone, Notable, Waystones, item class pages).",
+  "languages": {
+    "zh-tw": "cn"
+  },
+  "sources": {
+    "skill_gems_listing": {
+      "sections": {
+        "list": {"ids": {"zh-tw": "技能宝石"}},
+        "summary": {"ids": {"zh-tw": "技能宝石Summary"}}
+      }
+    },
+    "spirit_gems_listing": {
+      "sections": {
+        "list": {"ids": {"zh-tw": "精神宝石"}}
+      }
+    },
+    "support_gems_listing": {
+      "sections": {
+        "list": {"ids": {"zh-tw": "辅助宝石"}},
+        "summary": {"ids": {"zh-tw": "辅助宝石List"}},
+        "all_gems": {"ids": {"zh-tw": "SupportGems所有宝石"}}
+      }
+    },
+    "passive_keystones": {
+      "sections": {
+        "list": {"ids": {"zh-tw": "基石天赋Passive"}},
+        "timeless": {"ids": {"zh-tw": "永恒珠宝基石天赋"}}
+      }
+    },
+    "passive_notables": {
+      "sections": {
+        "list": {"ids": {"zh-tw": "核心天赋Passive"}},
+        "timeless": {"ids": {"zh-tw": "永恒珠宝核心天赋"}}
+      }
+    },
+    "atlas": {
+      "panes": {
+        "zh-tw": {
+          "tiers": "引路石物品",
+          "mods": "引路石Mods",
+          "penalty": "LevelResistPenalty",
+          "area_level_label": "区域等级"
+        }
+      },
+      "endgame_trials": [
+        {
+          "area_level": 60,
+          "points": 2,
+          "trial": "Trial of the Sekhemas, third floor (Djinn Barya, Level 60)",
+          "trial_zh_tw": "丝克玛试炼第三层（等级 60）"
+        },
+        {
+          "area_level": 80,
+          "points": 2,
+          "trial": "Trial of the Sekhemas, fourth floor (Djinn Barya, Level 80), or the Trial of Chaos with ten trials (Level 80)",
+          "trial_zh_tw": "丝克玛试炼第四层（等级 80），或十场试炼的混沌试炼（等级 80）"
+        }
+      ],
+      "search": {
+        "fixed_lines": {
+          "gear": {
+            "zh-tw": ["稀有度: 魔法", "稀有度: 稀有", "稀有度: 传奇", "物品等级: 80", "品质: +20%", "物品稀有度: +40%"]
+          },
+          "maps": {
+            "zh-tw": ["稀有度: 魔法", "稀有度: 稀有", "物品等级: 80", "物品稀有度: +40%", "可用的复活次数: 3"]
+          },
+          "requirement": {
+            "zh-tw": {"level": "需求：等级 {level}", "attributes": {"str": "力量", "dex": "敏捷", "int": "智慧"}}
+          }
+        }
+      }
+    }
+  },
+  "keyword_subterms": {
+    "Charges": [
+      {"en": "Frenzy Charge", "zh_tw": "狂怒球"},
+      {"en": "Endurance Charge", "zh_tw": "耐力球"},
+      {"en": "Power Charge", "zh_tw": "暴击球"}
+    ]
+  }
+}

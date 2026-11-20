@@ -18,6 +18,8 @@ from typing import Iterable
 import requests
 from bs4 import BeautifulSoup, Tag
 
+from src import zh_cn
+
 # ---------------------------------------------------------------------------
 # CONSTANTS
 # ---------------------------------------------------------------------------
@@ -211,7 +213,7 @@ def file_time_iso(path: Path) -> str:
 
 
 def read_jsonl(path: Path) -> list[dict]:
-    path = Path(path)
+    path = zh_cn.data_path(path)
     if not path.exists():
         raise FileNotFoundError(f"JSONL not found: {path}")
     records: list[dict] = []

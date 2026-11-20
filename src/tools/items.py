@@ -16,6 +16,7 @@ import json
 import re
 import threading
 
+from src import zh_cn
 from src.catalog.spec import ITEM_KINDS
 from src.scrapers.collect_items import modifier_template as template
 from src.scrapers.common import clean_text, read_jsonl
@@ -87,7 +88,7 @@ class ItemLookup:
             try:
                 bases = {r["slug"]: r for r in read_jsonl(paths["bases"])}
                 uniques = {r["slug"]: r for r in read_jsonl(paths["uniques"])}
-                pages = {p["slug"]: p for p in json.loads(paths["classes"].read_text(encoding="utf-8"))["pages"]}
+                pages = {p["slug"]: p for p in zh_cn.load_json(paths["classes"])["pages"]}
                 modifiers: dict[str, list[dict]] = {}
                 for row in read_jsonl(paths["modifiers"]):
                     modifiers.setdefault(row["mod_page"], []).append(row)

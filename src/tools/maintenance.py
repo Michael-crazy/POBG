@@ -27,7 +27,7 @@ from urllib.parse import urlparse
 
 import requests
 
-from src import __version__
+from src import __version__, zh_cn
 from src import fetch_poe_ninja_builds as ladder
 from src.catalog.entity_index import EntityIndex, build_entity_index, fetch_zh_names
 from src.catalog.probe import run_probe
@@ -876,7 +876,7 @@ def _read_json(path: Path) -> dict:
     if not path.exists():
         return {}
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = zh_cn.load_json(path)
     except (json.JSONDecodeError, OSError):
         return {}
     return data if isinstance(data, dict) else {}
