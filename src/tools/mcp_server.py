@@ -21,7 +21,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from src import __version__, zh_cn
+from src import __version__, assistant_pob, zh_cn
 from src.tools.build_tools import BuildTools
 from src.tools.build_workflow import (
     SERVER_INSTRUCTIONS,
@@ -32,6 +32,7 @@ from src.tools.build_workflow import (
 )
 from src.tools.lookup import LookupFailed, LookupService, answer_lang
 from src.tools.maintenance import DEFAULT_MAX_GEMS, DataMaintenance
+from src.tools.pob_export import BadCode, decode_code
 from src.zh_cn import text as zh_cn_text
 
 # ---------------------------------------------------------------------------
@@ -256,10 +257,49 @@ def export_pob(class_name: str, targets: list[str] | None = None, skills: list[s
     instead of character_level) holds all to that stage's limits, one passive tree per stage.
     `summary.attributes` / `summary.spirit`: have / need. Unmatched names go to `not_exported`.
     Show `code`, `notes`, `how_to_import`. Writes no file."""
-    return build_tools().export_pob(class_name, targets=targets, skills=skills, ascendancy=ascendancy,
-                                    main_skill=main_skill, title=title, attribute=attribute,
-                                    character_level=character_level, gear=gear, config=config, lang=lang,
-                                    stage=stage)
+    result = build_tools().export_pob(class_name, targets=targets, skills=skills, ascendancy=ascendancy,
+                                      main_skill=main_skill, title=title, attribute=attribute,
+                                      character_level=character_level, gear=gear, config=config, lang=lang,
+                                      stage=stage)
+    if assistant_pob.available():
+        try:
+            result["pob_numbers"] = assistant_pob.calculate_xml(decode_code(result["code"]))
+        except assistant_pob.EngineFailed as exc:
+            result["pob_numbers"] = {"error": str(exc)}
+    return result
+
+
+# The next two exist only with the PoE2 Build Assistant's PoB engine (src/assistant_pob.py).
+def pob_current_build() -> dict:
+    """DPS, TotalEHP (PoB's effective hit pool), Life, Energy Shield, Mana, resistances (with their
+    maximum and overcap) and attribute needs of the build the player has open in Path of Building
+    now, unsaved edits included; when PoB is closed, of the build file it opened last (`build.source`
+    says which). Calculated by the PoE2 Build Assistant's pinned PoB engine the way PoB's side bar
+    shows them: DPS is the main skill's (a minion's when it summons one), not Full DPS. Use it for
+    "my build's DPS / resistances"."""
+    try:
+        return assistant_pob.current_build()
+    except assistant_pob.EngineFailed as exc:
+        raise ToolError(str(exc)) from exc
+
+
+def pob_calculate(code: str) -> dict:
+    """DPS, TotalEHP, Life, resistances and attribute needs of a Path of Building (PoE2) build code,
+    calculated by the PoE2 Build Assistant's pinned PoB engine (see pob_current_build). export_pob
+    already adds them as `pob_numbers`; use this for a code from elsewhere."""
+    try:
+        xml = decode_code(code)
+    except BadCode as exc:
+        raise ToolError(f"not a PoB build code: {exc}") from exc
+    try:
+        return assistant_pob.calculate_xml(xml)
+    except assistant_pob.EngineFailed as exc:
+        raise ToolError(str(exc)) from exc
+
+
+if assistant_pob.available():
+    server.tool(title="Numbers of the build open in PoB", annotations=READ_ONLY)(_user_errors(pob_current_build))
+    server.tool(title="Numbers of a PoB build code", annotations=READ_ONLY)(_user_errors(pob_calculate))
 
 
 @server.tool(title="Item base or unique", annotations=READ_ONLY)
@@ -471,6 +511,7 @@ def update(scope: str = "", names: str = "") -> str:
 
 
 zh_cn_text.install(server)
+assistant_pob.install(server)
 
 
 def main() -> None:
