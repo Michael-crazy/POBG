@@ -17,7 +17,6 @@ With the atlas data (data/atlas), the map stages follow the acts (Tier 1 / 10 / 
 from __future__ import annotations
 
 import copy
-import json
 import re
 import threading
 

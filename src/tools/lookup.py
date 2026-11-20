@@ -8,7 +8,6 @@ data/ and the knowledge graph, and `refresh_gem` is the only call that touches t
 
 from __future__ import annotations
 
-import json
 import re
 import sys
 import threading

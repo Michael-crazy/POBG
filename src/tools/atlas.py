@@ -11,7 +11,6 @@ tier's area level, and their ascendancy points add the endgame trials the catalo
 from __future__ import annotations
 
 import copy
-import json
 import re
 import threading
 

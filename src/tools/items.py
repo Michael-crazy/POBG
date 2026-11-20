@@ -12,7 +12,6 @@ is never taken for "+3 to Level of all Spell Skills".
 
 from __future__ import annotations
 
-import json
 import re
 import threading
 
