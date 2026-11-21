@@ -13,6 +13,8 @@ POBG behaves exactly as upstream.
 | Fixed wording (notes, PoB notes, search words, tool descriptions) | `text.py`, put in place by `install()` from `src/tools/mcp_server.py` |
 | Answers: `*_zh_tw` → `*_zh_cn`, "zh-tw" → "zh-cn", `lang` accepts zh-cn | `present()` / `lang()`, in the server's tool wrapper and `lookup._lang` |
 | `refresh_gem` and `update_data` refuse: they would write Simplified text into `data/` | `refuse()` |
+| Shared PoE2DB cache: with `POBG_POE2DB_CACHE=<folder>` every poe2db.tw request goes through the PoE2 Build Assistant's cache (manifest, 404s kept, 4 s between requests of every process) | `shared_cache.py` + `poe2db_fetch.py` (a copy of the assistant's `scripts/poe2db_fetch.py`), one hook each in `common.fetch_html` / `cached_fetch` |
+| Glossary gaps (no English hovers; terms with no /cn/ hover): filled from the Keywords pages | `keywords_page.py`, used by `overlay.glossary` |
 
 The collectors also accept the few `/cn/` words they parse (前缀/后缀, 使命, 奖励, 城镇, 等级, "1 阶").
 
@@ -25,13 +27,15 @@ between requests (4 s was used).
 ```bash
 git clone <this repository> ../pobg-cnrun && cd ../pobg-cnrun
 export POBG_ZH=cn POBG_POLITE_DELAY=4
+export POBG_POE2DB_CACHE=~/.local/state/poe2-assistant/poe2db-cache   # optional: the assistant's shared cache
 python -m src.scrapers.collect_passives
 python -m src.scrapers.collect_items
 python -m src.scrapers.collect_campaign
 python -m src.scrapers.collect_currency
 python -m src.scrapers.collect_atlas
 python -m src.scrapers.collect_glossary            # crawls the /cn/ hovers; refuses to write (no English)
-python -m src.zh_cn.overlay glossary .             # Simplified glossary from those hovers + data/'s English
+python -m src.zh_cn.overlay glossary .             # Simplified glossary: those hovers + data/'s English,
+                                                   # gaps from the us/cn Keywords pages
 python -m src.catalog.entity_index build
 python -m src.kg.stats
 cd - && python -m src.zh_cn.overlay copy ../pobg-cnrun

@@ -12,7 +12,9 @@ A summary of the Chinese coverage per file is printed.
 
 `glossary` writes the run's kg/keywords.jsonl from the /cn/ keyword hovers collect_glossary cached
 and the English of data/kg/keywords.jsonl: poe2db's English listing pages no longer carry hover
-hashes (2026-11-21), so collect_glossary finds no English terms and refuses to write.
+hashes (2026-11-21), so collect_glossary finds no English terms and refuses to write. Terms that data/ has without
+English text, or that no /cn/ hover covers, are filled from the Keywords pages (keywords_page.py), read
+through fetch_html — with POBG_POE2DB_CACHE set, from the shared PoE2DB cache.
 """
 
 from __future__ import annotations
@@ -87,16 +89,44 @@ def glossary(run: Path, data: Path) -> dict:
     g.fill_from_gem_hovers(spec, hashes, fetch=offline, data_dir=run / "data", page_cache=cache / "pages",
                            cache_dir=cache / "hover", offline=True)
     chinese = g.crawl(spec, hashes, fetch=offline, cache_dir=cache / "hover", offline=True)["zh-tw"]
-    built = {e["slug"]: e for e in g.build_entries(spec, {"en": {}, "zh-tw": chinese})}
-    entries = []
+    pages = keyword_pages(spec, cache / "pages", fetch=fetch_page)
+    from_hovers = set(chinese)
+    chinese = {**pages["zh-tw"], **chinese}                     # a hover wins over the Keywords page
+    built = {e["slug"]: e for e in g.build_entries(spec, {"en": pages["en"], "zh-tw": chinese})}
+    entries, filled = [], {"en": 0, "zh-tw": 0}
     for row in read_jsonl(data / "kg" / "keywords.jsonl"):
-        zh = built.pop(row["slug"], None) or {}
-        see_also = row["see_also"] + [s for s in zh.get("see_also", []) if s not in row["see_also"]]
-        entries.append({**row, "name_zh_tw": zh.get("name_zh_tw"), "text_zh_tw": zh.get("text_zh_tw"),
+        both = built.pop(row["slug"], None) or {}
+        if not row.get("text_en") and both.get("text_en"):
+            row = {**row, "name_en": row.get("name_en") or both["name_en"], "text_en": both["text_en"]}
+            filled["en"] += 1
+        if both.get("text_zh_tw") and row["slug"] not in from_hovers:
+            filled["zh-tw"] += 1
+        see_also = row["see_also"] + [s for s in both.get("see_also", []) if s not in row["see_also"]]
+        entries.append({**row, "name_zh_tw": both.get("name_zh_tw"), "text_zh_tw": both.get("text_zh_tw"),
                         "see_also": see_also, "url_zh_tw": spec.resolve_url(row["slug"], "zh-tw")})
     write_jsonl(run / "data" / "kg" / "keywords.jsonl", entries)
     return {"keywords": len(entries), "with_chinese": sum(1 for e in entries if e["text_zh_tw"]),
-            "chinese_only_left_out": sorted(built)}
+            "with_english": sum(1 for e in entries if e.get("text_en")),
+            "filled_from_keywords_page": filled,
+            "without_chinese": sorted(e["slug"] for e in entries if not e["text_zh_tw"]),
+            "chinese_only_left_out": len(built)}
+
+
+def fetch_page(url: str) -> str:
+    from src.scrapers.common import fetch_html
+    return fetch_html(url, delay=4.0)
+
+
+def keyword_pages(spec, page_cache: Path, fetch) -> dict[str, dict[str, dict]]:
+    """{lang: {slug: entry}} from the Keywords page of each language (cached as <lang>_Keywords.html)."""
+    from src.scrapers.common import cached_fetch
+    from src.zh_cn.keywords_page import parse_keywords_page
+
+    out = {}
+    for lang in ("en", "zh-tw"):
+        html = cached_fetch(spec.resolve_url("Keywords", lang), page_cache / f"{lang}_Keywords.html", fetch)
+        out[lang] = parse_keywords_page(html or "", spec)
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:

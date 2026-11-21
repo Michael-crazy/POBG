@@ -19,6 +19,7 @@ import requests
 from bs4 import BeautifulSoup, Tag
 
 from src import zh_cn
+from src.zh_cn import shared_cache
 
 # ---------------------------------------------------------------------------
 # CONSTANTS
@@ -58,6 +59,8 @@ def fetch_html(
     """
     if retries < 1:
         raise ValueError("retries must be >= 1")
+    if shared_cache.handles(url):          # POBG_POE2DB_CACHE: the assistant's shared cache, 4 s pacing
+        return shared_cache.fetch(url)
     getter = session.get if session is not None else requests.get
     last_error: requests.RequestException = requests.ConnectionError(f"no attempt made for {url}")
     wait = 0.0
@@ -237,7 +240,7 @@ def cached_fetch(url: str, cache_file: Path, fetch, offline: bool = False) -> st
     if cache_file.exists():
         return cache_file.read_text(encoding="utf-8")
     if offline:
-        return None
+        return shared_cache.cached(url) if shared_cache.handles(url) else None
     html = fetch(url)
     if len(html.encode("utf-8")) >= MIN_CACHEABLE_BYTES:  # never pin an empty/error body forever
         atomic_write_text(cache_file, html)
