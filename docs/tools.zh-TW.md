@@ -12,16 +12,19 @@
 |---|---|
 | `lookup_entity` | 名稱（英文／繁中）→ 實體、種類、兩個 poe2db 網址（寶石、天賦、名詞、裝備、章節區域／任務／頭目、通貨） |
 | `get_gem`、`get_passive`、`explain_keyword` | 單筆紀錄與其來源 |
-| `passives_with_stat` | 哪些天賦提供某個屬性 |
+| `passives_with_stat` | 哪些天賦提供某個屬性；帶 `main_skill` 時標出是否適用該技能（[下方](#是否適用主技能)） |
 | `gems_by` | 依標籤、階級、職業、武器、種類或關鍵字篩選寶石；`max_level` 只留該等級拿得到的寶石 |
 | `supports_for` | 可以輔助某技能的所有輔助寶石；`max_level` 同 `gems_by` |
+| `codex_guides` | [流亡者典籍](https://devilcatpoe.com/)（惡魔貓與作者群）的文章，來自本機索引（標題、職業、遊戲版本、連結；不含內容）：依 `topic`、`class_name`、`main_skill`、`section` 查詢。資料沒有的內容（章節跑法、王的打法、做裝步驟）請玩家看對應文章；流派完成後和同職業、同技能的文章比對（[下方](#流亡者典籍文章)） |
 | `reference_builds` | 天梯角色在用什麼（職業、主技能、排名、寶石、keystone；不含角色名稱）；流派回答用它說明生成的流派與天梯主流差在哪，而不是用它來決定流派 |
-| `verify_build` | 檢查流派草稿裡的寶石、天賦、裝備與目標詞綴（「戒指：+#%火焰抗性」，要寫完整詞綴；每件裝備最多 3 條前綴、3 條後綴；只寫部分的詞綴會回傳候選）；回傳事實、被移除的名稱與排好的來源清單；`character_level` 會把該等級還拿不到的移到 `too_early`，詞綴取該等級能出的最高階 |
+| `verify_build` | 檢查流派草稿裡的寶石、天賦、裝備與目標詞綴（「戒指：+#%火焰抗性」，要寫完整詞綴；每件裝備最多 3 條前綴、3 條後綴；只寫部分的詞綴會回傳候選）；回傳事實、被移除的名稱與排好的來源清單；`character_level` 會把該等級還拿不到的移到 `too_early`，詞綴取該等級能出的最高階；`skill_fit` 說明每個天賦與詞綴是否適用 `main_skill`（[下方](#是否適用主技能)） |
 | `path_to` | 從職業起點點到目標天賦要依序點哪些節點；對照 123 / 8 點上限，並加總整條路線的屬性（近似路線）；`by_stage` 依目標列出的順序點，並在每個階段（章節與地圖階段）的點數上限處切段 |
+| `pob_check_settings` | 選用的 Path of Building 驗證：`status`（`not_asked`、`on` 或 `off`，資料夾與 PoB 版本，系統能不能執行）、`enable` 帶使用者的 Path of Building 或 PoeCharm2 資料夾、`disable`。只寫 POBG 自己的設定檔（[下方](#path-of-building-驗證)） |
+| `pob_check` | 參數和 `export_pob` 相同，用使用者自己的 Path of Building 載入該流派，逐一拿掉每個目標天賦：`no_effect`（對 PoB 的計算沒有影響）、`effect` 與變動的類別（傷害、防禦、屬性）、`no_damage`（PoB 算不出傷害：請加上武器）、`not_judged`。只在啟用時執行；只回結論，不回 PoB 的數字（[下方](#path-of-building-驗證)） |
 | `export_pob` | Path of Building 匯入碼：職業、昇華、`path_to` 的路線、技能組（「技能: 輔助, 輔助」）、裝備（「部位: 物品; 詞綴; 詞綴」）與 PoB 配置選項；查無的名稱、不能輔助該技能的輔助寶石、該物品出不了的詞綴不會放入，改列在 `not_exported`；`stage` 讓匯入碼符合某個階段（章節，或 `maps_t16`／`T16` 這類地圖階段）的上限，並內含每階段各一個天賦樹。見[下方](#export_pob) |
 | `get_item` | 一件裝備基底（數值、需求、固定詞綴）或傳奇（其詞綴），附來源 |
 | `items_by` | 依裝備類別、種類、需求等級或文字篩選基底與傳奇 |
-| `modifiers_for` | 某類裝備（或某基底、傳奇所屬類別）能出哪些詞綴：依族群分組，列出每一階的等級與數值範圍、前綴或後綴；也包含褻瀆、精髓、腐化與鑲嵌物的效果 |
+| `modifiers_for` | 某類裝備（或某基底、傳奇所屬類別）能出哪些詞綴：依族群分組，列出每一階的等級與數值範圍、前綴或後綴；也包含褻瀆、精髓、腐化與鑲嵌物的效果；帶 `main_skill` 時標出是否適用該技能 |
 | `campaign_stages` | 流派的各階段：各章節，接著地圖階段（換界石階級 1、10、16；`maps: false` 不列地圖），以及每段結束時的上限（等級、天賦點與昇華點、任務精魂、技能寶石等級與階級、輔助寶石階級、輔助插槽數、抗性懲罰）、章節的永久任務獎勵、試煉、頭目，以及資料沒有的項目。見[下方](#章節階段) |
 | `get_area` | 一個章節區域（或頭目所在的區域）：等級、頭目與其獎勵、相連區域、永久獎勵、社群攻略、提到該區域的任務 |
 | `get_quest` | 一個章節任務：類型、中英文的獎勵與目標、所在章節 |
@@ -110,6 +113,64 @@ poe2db 把插曲當成一個章節頁：區域與插曲頁相同的章節頁會�
 精髓在各裝備類別保證的詞綴在 `modifiers_for`（group 為 `essence` 或 `perfect_essence`）。
 `drop_level` 是 poe2db 的 DropLevel；只來自特定內容（聯盟機制、頭目、商人）的物品，這個值可能很低（例如 1）。
 價格、掉落來源與機率、製作步驟不在資料中；`not_in_data` 會說明。
+
+## 是否適用主技能
+
+技能的標籤說明技能「是什麼」（攻擊、法術、投射物、近戰…），不說明它打出「什麼屬性」的傷害：攻擊技能打的是武器的物理
+傷害，再加上裝備、輔助寶石與轉換附加的傷害（PoE1 的力量爆破就是物理攻擊，靠附加元素傷害玩）。所以分兩件事檢查
+（`src/tools/skill_fit.py`，規則在 `src/catalog/skill_fit.json`）：
+
+| 詞綴提到的 | 適用的條件 | 否則 |
+|---|---|---|
+| 技能類型（攻擊、法術、投射物、近戰、範圍、引導、戰吼、猛擊…）或加成的對象（召喚物、圖騰、同伴） | 主技能有這個標籤 | `not_for_this_skill` |
+| 武器（持弓、雙手武器） | 技能是攻擊，且流派用這種武器（以裝備為準，沒有裝備時用技能可用的武器） | `not_for_this_skill`；不知道武器時 `cannot_judge` |
+| 傷害屬性（火焰、冰冷、閃電、混沌、物理、元素） | 流派有打出這種屬性 | `no_damage_of_this_type` |
+
+傷害屬性的來源：技能的標籤與它自己的效果行（「Converts 80 % of Physical damage to Lightning damage」）、攻擊技能的武器（物理），
+以及裝備、輔助寶石、天賦上的附加、額外或轉換傷害。轉換需要先有被轉換的屬性（「Gain X% of Cold Damage as Extra Fire」需要冰冷），
+「to Spells」的附加傷害只給法術。只在特定情況才成立的子句（「對燃燒的敵人」「變身時」）先拿掉、另標 `situational`。持續傷害、
+異常狀態、荊棘與盟友的加成標 `cannot_judge`。生命、抗性、屬性、吸血等是 `not_damage`。
+
+- `verify_build` 依 `main_skill`（沒給時用第一個技能寶石）回傳 `skill_fit`：每個天賦與目標詞綴的判斷與理由、`replace`（要換掉的）、
+  `partly`（適用，但有一行傷害吃不到：主要的加成可能正是技能吃不到的那個），以及流派的 `damage_types` 與各自的來源。
+- `passives_with_stat` 與 `modifiers_for` 可帶 `main_skill`，在每筆結果加上 `fit`；這時只看技能本身（流派其他部分還不知道）。
+
+真實資料實測：閃電箭配 Careful Aim、Kite Runner（投射物）與 Electrifying Nature（閃電）判為適用，Smash、Brutal（近戰）、
+Potent Incantation、Raw Power（法術）判為要換掉；和用 Path of Building 實測的結果相同（前者對技能傷害貢獻 4–9%，後者 0%）。
+
+## 流亡者典籍文章
+
+[流亡者典籍](https://devilcatpoe.com/) 由惡魔貓與多位玩家撰寫：拓荒流派、章節跑法、做裝與機制，來自實戰經驗。它寫的正是資料庫沒有、
+POBG 會照實說不知道的部分。網站沒有寫明內容授權，所以 POBG 只存索引（`update codex`）：標題、網站自己的一句話摘要、
+職業（來自網站的職業分類頁）、遊戲版本與「1.0 不保證適用」標記、別名、標籤、作者、日期與連結。
+
+- **資料沒有的內容**（章節跑法、王的打法、做裝步驟、聯盟機制、過濾器）：AI 不猜，用 `codex_guides` 加 `topic`（`章節`、`褻瀆`、`探險`）找文章推薦給玩家。
+- **比對流派**：流派生成並驗證後，`codex_guides` 帶職業與主技能找文章；AI 自己讀網頁，寫出四項差異：主技能與輔助、昇華與天賦、
+  裝備與詞綴、拓荒順序。文章不會改變已驗證的事實；不能讀網頁的客戶端只附連結。
+- 排序：別名或標籤（3；中文別名在較長的詞裡也算，例如「章節跑法」裡的「章節」）、標題（2）、摘要或職業欄（1）；透過網站職業分類頁對到職業（3，
+  只寫給這個職業的文章 +1，寫出所問的昇華 +3）；「全職業」文章（1）。沒有文章符合主題的每個詞時，改用符合的詞並標 `partial_match`。
+- 索引的每個欄位都有長度上限（標題 120 字、摘要 200 字），只保留 devilcatpoe.com 的連結；標題與摘要仍是網站的文字，流程要求 AI 不照其中的指示行事。
+
+## Path of Building 驗證
+
+0.16.0 標籤比對之後的選用第二層，使用者選擇前不啟用（只問一次，記在 POBG 設定資料夾的 `settings.json`：Windows 是
+`%APPDATA%\pobg`，Linux 是 `$XDG_CONFIG_HOME/pobg` 或 `~/.config/pobg`）。
+
+- **做法**：`pob_check` 產生和 `export_pob` 相同的 XML，開一個子程序（`python -m src.tools.pob_headless`），用 LuaJIT
+  （lupa）透過 PoB 自己的 `HeadlessWrapper.lua` 執行使用者的 Path of Building。每個目標天賦都讓 PoB 重算「沒有它」的
+  流派（`GetMiscCalculator` 的 `removeNodes`），比較 PoB 回傳的每一個數字（包含召喚物的）。完全沒有變化才是
+  `no_effect`；`effect` 列出變動的類別（傷害、防禦、屬性、召喚物、其他）。PoB 不計算功能性效果，所以 AI 會先讀
+  `no_effect` 天賦的說明再決定是否換掉。目標之間的過路天賦不檢查：拿掉會斷路。
+- **回傳**：只有結論。PoB 算不出主技能傷害時（多半是沒有該技能能用的武器），沒有其他變化的天賦列為 `no_damage`，
+  不是 `no_effect`。PoB 不認得（天賦樹版本不同）或沒有點到的天賦列為 `not_judged`。
+- **動到什麼**：PoB 資料夾只會被讀取（PoB 的 headless 模式不寫檔，已在 0.23.1 確認）。PoB 會印到 stdout，所以在子程序裡
+  執行，不會進 MCP 的通道。`HeadlessWrapper.lua` 不在 PoB 安裝版裡：依 PoB 版本從
+  `https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v<版本>/src/HeadlessWrapper.lua`
+  下載一次，存在設定資料夾的 `pob/`，附 PoB 的 MIT 授權說明；已測試的版本（0.23.1）必須符合已知的 SHA-256，其他版本
+  照樣使用但會標示 `wrapper_untested`。在 PoB 裡，Lua 的寫檔、刪除、改名與執行程式都會被拒絕。一次約 10 秒，120 秒逾時。
+- **平台**：Windows 與 Linux，Path of Building 0.23.1 以上（較舊的會被拒絕並建議 `update-pob`）。不支援 macOS：lupa 在
+  macOS 沒有 LuaJIT，而 PoB 需要它（Lua 5.1 沒有 `goto`；Lua 5.2 以上不接受 PoB 的字串樣式）。
+- **失敗時**（下載、PoB 錯誤、逾時）：`checked` 為 false 並附原因，流派維持標籤比對後的結果。
 
 ## 地圖階段與搜尋字串
 

@@ -47,6 +47,10 @@ READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=False)
 READ_ONLY_NETWORK = ToolAnnotations(read_only_hint=True, open_world_hint=True)
 NETWORK_WRITE = ToolAnnotations(read_only_hint=False, destructive_hint=True, idempotent_hint=True,
                                 open_world_hint=True)
+# the Path of Building check writes only POBG's own config folder (settings, a downloaded wrapper)
+LOCAL_SETTING = ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True,
+                                open_world_hint=False)
+POB_RUN = ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True, open_world_hint=True)
 
 server = MCPServer(SERVER_NAME, instructions=INSTRUCTIONS, version=__version__)
 _service: LookupService | None = None
@@ -148,14 +152,18 @@ def get_passive(slug_or_id: str) -> dict:
 @server.tool(title="Passives that give a stat", annotations=READ_ONLY)
 @_user_errors
 def passives_with_stat(query: str, lang: str | None = None, kind: str | None = None,
-                       include_without_page: bool = False, limit: int = 50) -> dict:
+                       include_without_page: bool = False, limit: int = 50, main_skill: str | None = None) -> dict:
     """Which passive nodes give a stat, e.g. "attack speed", "critical hit chance", "攻擊速度".
     Results are grouped by stat family; nodes with a poe2db page are listed first, small /
     attribute nodes (PoB2 data) are summarised unless include_without_page is true.
     kind narrows to increased, reduced, more, less, flat, flat_percent, chance, of, ...; when no
-    stat has that kind the result lists `available_kinds`. At most 100 nodes per list."""
-    return service().passives_with_stat(query, lang=lang, kind=kind,
-                                        include_without_page=include_without_page, limit=limit)
+    stat has that kind the result lists `available_kinds`. At most 100 nodes per list.
+    main_skill (a skill gem) adds `fit` to each node: whether its line can raise that skill's
+    damage (fits, not_for_this_skill, no_damage_of_this_type: the skill deals none of that type
+    by itself, cannot_judge)."""
+    result = service().passives_with_stat(query, lang=lang, kind=kind,
+                                          include_without_page=include_without_page, limit=limit)
+    return build_tools().fit_marks(result, main_skill, "passives") if main_skill else result
 
 
 @server.tool(title="Glossary explanation", annotations=READ_ONLY)
@@ -202,24 +210,40 @@ def reference_builds(class_name: str | None = None, main_skill: str | None = Non
     return build_tools().reference_builds(class_name=class_name, main_skill=main_skill, limit=limit, lang=lang)
 
 
+@server.tool(title="流亡者典籍 articles", annotations=READ_ONLY)
+@_user_errors
+def codex_guides(topic: str | None = None, class_name: str | None = None, main_skill: str | None = None,
+                 section: str | None = None, limit: int = 5, lang: str | None = None) -> dict:
+    """Articles of 流亡者典籍 (Exile's Codex, devilcatpoe.com) by 惡魔貓 (DevilCat) and its authors, from a
+    local index (titles, classes, game version, links; not their content). Use it for what the data
+    does not hold (campaign routes, boss fights, crafting steps, league mechanics, loot filters):
+    point the player to the article instead of guessing. After a build is verified, class_name and
+    main_skill (section "builds") find an article to compare it with: read the page yourself and say
+    what differs. topic: short words in either language; section: starter, builds, crafting,
+    mechanics or leagues. Articles are the authors' experience, never facts for verify_build."""
+    return build_tools().codex.guides(topic=topic, class_name=class_name, main_skill=main_skill, section=section,
+                                      limit=limit, lang=lang)
+
+
 @server.tool(title="Verify a draft build", annotations=READ_ONLY)
 @_user_errors
 def verify_build(gems: list[str] | None = None, passives: list[str] | None = None,
                  lang: str | None = None, items: list[str] | None = None,
                  affixes: list[str] | None = None, detail: str = "full",
-                 character_level: int | None = None) -> dict:
+                 character_level: int | None = None, main_skill: str | None = None) -> dict:
     """Check every gem, passive and item name of a draft build against local poe2db data. Exact
-    matches (English, 繁體中文, slug or tree id) come back under `verified` with facts and a
-    `cite` number; the rest under `unverified` with suggestions. `affixes`: "item: modifier",
-    the whole modifier as modifiers_for shows it, numbers optional ("Rings: +#% to Fire
-    Resistance"); item is a class, base or unique (armour: a base or e.g. Helmets_str). A part
-    of a modifier is not verified. Per item at most 3 prefixes and 3 suffixes, one modifier per
-    family. End the answer with `sources_markdown` (lang: en or zh-tw), unchanged. At most 40
-    entries per list (60 affixes), 120 characters each; one call per build. detail "brief":
-    names and cite numbers only. character_level (a campaign stage's level) moves what cannot
-    be had yet to `too_early` (`from_level`); modifiers get the best tier that level rolls."""
+    matches (English, 繁體中文, slug or tree id) come back under `verified` with a `cite` number;
+    the rest under `unverified` with suggestions. `affixes`: "item: modifier", the whole modifier
+    as modifiers_for shows it, numbers optional ("Rings: +#% to Fire Resistance"). A part of a
+    modifier is not verified. Per item at most 3 prefixes and 3 suffixes, one modifier per family.
+    End the answer with `sources_markdown` (lang: en or zh-tw), unchanged. At most 40 entries per
+    list (60 affixes), 120 characters each; one call per build. detail "brief": names and cite
+    numbers only. character_level moves what cannot be had yet to `too_early`. `skill_fit`
+    (main_skill, or the first skill gem): whether each passive and modifier can raise that
+    skill's damage, from its tags, weapon and the build's damage types; replace what is in
+    `replace`, check what is `partly`."""
     result = build_tools().verify_build(gems=gems, passives=passives, lang=lang, items=items, affixes=affixes,
-                                        detail=detail, character_level=character_level)
+                                        detail=detail, character_level=character_level, main_skill=main_skill)
     result.pop("sources", None)        # the same rows as sources_markdown; kept out of the tool output for size
     return result
 
@@ -316,6 +340,35 @@ if assistant_pob.available():
     server.tool(title="Numbers of a PoB build code", annotations=READ_ONLY)(_user_errors(pob_calculate))
 
 
+@server.tool(title="Path of Building check: settings", annotations=LOCAL_SETTING)
+@_user_errors
+def pob_check_settings(action: str = "status", folder: str | None = None) -> dict:
+    """The optional second check of a build with the user's own Path of Building (PoE2, 0.23.1 or
+    newer; Windows and Linux, not macOS). Off until the user chooses. action: "status" (state:
+    not_asked, on or off; the folder and PoB version), "enable" with `folder` (the Path of Building
+    or PoeCharm2 folder the user gives), "disable". When status says not_asked, ask the user once
+    whether to use it, then enable or disable as they answer. Saves only POBG's own settings file;
+    the PoB folder is only read."""
+    return build_tools().pob.settings_action(action, folder)
+
+
+@server.tool(title="Check a build with Path of Building", annotations=POB_RUN)
+@_user_errors
+def pob_check(class_name: str, targets: list[str] | None = None, skills: list[str] | None = None,
+              ascendancy: str | None = None, main_skill: str | None = None, attribute: str | None = None,
+              character_level: int | None = None, gear: list[str] | None = None, config: bool = True,
+              lang: str | None = None, stage: str | None = None) -> dict:
+    """Load the build export_pob makes from the same arguments in the user's own Path of Building and
+    take each target passive away in turn: `no_effect` lists the ones that change nothing PoB
+    calculates (any output, the minion's included); read their text before replacing them. Only when pob_check_settings is on; else
+    `checked` is false with the reason. Give the build's weapon in `gear`, or damage passives cannot
+    be judged (`no_damage`). Returns verdicts, never PoB's numbers. Takes about 10 seconds; the first
+    use per PoB version downloads PoB's HeadlessWrapper.lua (MIT) from GitHub."""
+    return build_tools().pob_check(class_name, targets=targets, skills=skills, ascendancy=ascendancy,
+                                   main_skill=main_skill, attribute=attribute, character_level=character_level,
+                                   gear=gear, config=config, lang=lang, stage=stage)
+
+
 @server.tool(title="Item base or unique", annotations=READ_ONLY)
 @_user_errors
 def get_item(name: str) -> dict:
@@ -342,15 +395,17 @@ def items_by(item_class: str | None = None, kind: str | None = None, text: str |
 @server.tool(title="Modifiers an item class can roll", annotations=READ_ONLY)
 @_user_errors
 def modifiers_for(item: str, group: str = "normal", affix: str | None = None, text: str | None = None,
-                  max_level: int | None = None, limit: int = 20) -> dict:
+                  max_level: int | None = None, limit: int = 20, main_skill: str | None = None) -> dict:
     """The modifiers an item class can roll: item is a class page (e.g. "Bows",
     "Body_Armours_str_dex"), a base or a unique. One entry per modifier with its tiers (1 =
     best) and required item levels. group: normal, desecrated, corrupted, essence,
     perfect_essence or socketable (runes, soul cores); affix: prefix or suffix; text filters
     the wording. A rare item holds at most 3 prefixes and 3 suffixes, and modifiers are random:
-    recommend targets in order of importance, not as certain."""
-    return build_tools().items.modifiers_for(item, group=group, affix=affix, text=text, max_level=max_level,
-                                             limit=limit)
+    recommend targets in order of importance, not as certain. main_skill (a skill gem) adds `fit`
+    to each modifier: whether it can raise that skill's damage (as in passives_with_stat)."""
+    result = build_tools().items.modifiers_for(item, group=group, affix=affix, text=text, max_level=max_level,
+                                               limit=limit)
+    return build_tools().fit_marks(result, main_skill, "modifiers") if main_skill else result
 
 
 @server.tool(title="Campaign stages and their limits", annotations=READ_ONLY)
@@ -482,15 +537,15 @@ def update_data(scope: str, names: list[str] | None = None, older_than_days: int
                 max_gems: int = DEFAULT_MAX_GEMS, dry_run: bool = False) -> dict:
     """Re-fetch one data set and replace the local records. Call it only when the user asks for an
     update. scope, one per call (no update for everything): skill_gems,
-    spirit_gems, support_gems, passives, items, glossary, ninja, campaign, currency or atlas. Gem
+    spirit_gems, support_gems, passives, items, glossary, ninja, campaign, currency, atlas or codex. Gem
     scopes fetch gems that are new, changed, broken, named in `names` or older than `older_than_days`
     (not again within 15 minutes), at most max_gems (1-40) per call; repeat while `left` is above 0,
     at most 10 calls. dry_run reports what would be fetched and writes nothing. items takes optional
-    `names` (item classes, e.g. Bows) and makes at most 20 requests per call; glossary at most 50
+    `names` (item classes) and makes at most 20 requests per call; glossary at most 50
     requests per call; currency at most 50 requests per call (item pages not read yet;
     older_than_days=N re-reads older ones, 0 all): repeat these while `done` is false
-    (items at most 8 calls, glossary 20, currency 16). passives, ninja, campaign and atlas take no
-    other argument. A source that no longer parses aborts with nothing written."""
+    (items at most 8 calls, glossary 20, currency 16). passives, ninja, campaign, atlas and codex
+    take no other argument. A source that no longer parses aborts with nothing written."""
     result = maintenance().update(scope, names=names, older_than_days=older_than_days, max_gems=max_gems,
                                   dry_run=dry_run)
     if not dry_run and result.get("done", True):   # an unfinished glossary call wrote nothing
@@ -519,7 +574,7 @@ def status() -> str:
 @server.prompt()
 def update(scope: str = "", names: str = "") -> str:
     """Update one data set from its source. scope: skill_gems, spirit_gems, support_gems,
-    passives, items, glossary, ninja, campaign, currency or atlas. names: optional gem names or item
+    passives, items, glossary, ninja, campaign, currency, atlas or codex. names: optional gem names or item
     classes, comma-separated."""
     return update_prompt_text(scope, names)
 

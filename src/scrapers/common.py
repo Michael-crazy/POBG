@@ -25,7 +25,7 @@ from src.zh_cn import shared_cache
 # CONSTANTS
 # ---------------------------------------------------------------------------
 
-USER_AGENT = "POBG/0.15 (+https://github.com/GGaryyy/POBG; research scraper)"
+USER_AGENT = "POBG/0.18 (+https://github.com/GGaryyy/POBG; research scraper)"
 REQUEST_TIMEOUT = 30
 DEFAULT_RETRIES = 3
 BACKOFF_BASE_SECONDS = 1.5
@@ -278,17 +278,17 @@ def file_lock(path: Path):
 if os.name == "nt":
     import msvcrt
 
-    # msvcrt locks a byte range and blocks every other handle from reading it, so the lock sits past
-    # the "pid time" line: another process (or a person) can still read who holds it.
-    _LOCK_OFFSET = 1 << 30
+    # Windows locks a byte range, and a locked range cannot even be read: lock one byte far past the
+    # text the holder writes, so the file can still be read while the lock is held.
+    WINDOWS_LOCK_OFFSET = 1 << 30
 
     def _lock_fd(fd: int) -> None:
-        os.lseek(fd, _LOCK_OFFSET, os.SEEK_SET)
+        os.lseek(fd, WINDOWS_LOCK_OFFSET, os.SEEK_SET)
         msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
         os.lseek(fd, 0, os.SEEK_SET)
 
     def _unlock_fd(fd: int) -> None:
-        os.lseek(fd, _LOCK_OFFSET, os.SEEK_SET)
+        os.lseek(fd, WINDOWS_LOCK_OFFSET, os.SEEK_SET)
         msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
 else:
     import fcntl

@@ -14,16 +14,19 @@ the `build_workflow` tool) and, for Claude Code, in
 |---|---|
 | `lookup_entity` | name (English / 繁中) → entity, kind, both poe2db URLs (gems, passives, glossary terms, items, campaign areas, quests and bosses, currency) |
 | `get_gem`, `get_passive`, `explain_keyword` | one record with its sources |
-| `passives_with_stat` | which passives give a stat |
+| `passives_with_stat` | which passives give a stat; `main_skill` adds whether each fits that skill ([below](#does-it-fit-the-main-skill)) |
 | `gems_by` | gems by tag, tier, class, weapon, kind or free text; `max_level` keeps only gems that can be had by that level |
 | `supports_for` | every support gem that can support a skill; `max_level` as in `gems_by` |
 | `reference_builds` | what ladder characters run (class, main skill, rank, gems, keystones — no character names); a build answer uses it to show how the generated build differs from the ladder, not to pick the build |
-| `verify_build` | checks a draft build's gems, passives, items and target modifiers ("Rings: +#% to Fire Resistance": the whole modifier, at most 3 prefixes and 3 suffixes per item; a partial wording comes back with candidates); returns facts, removed names and a finished source list; `character_level` moves what cannot be had yet to `too_early` and gives each modifier the best tier that level rolls |
+| `codex_guides` | articles of [流亡者典籍](https://devilcatpoe.com/) (by 惡魔貓 / DevilCat and its authors) from a local index (title, classes, game version, links; not the content): by `topic`, `class_name`, `main_skill`, `section`. An answer points the player to an article for what the data does not hold (campaign routes, boss fights, crafting steps) and compares a finished build with the article for its class and skill ([below](#流亡者典籍-articles)) |
+| `verify_build` | checks a draft build's gems, passives, items and target modifiers ("Rings: +#% to Fire Resistance": the whole modifier, at most 3 prefixes and 3 suffixes per item; a partial wording comes back with candidates); returns facts, removed names and a finished source list; `character_level` moves what cannot be had yet to `too_early` and gives each modifier the best tier that level rolls; `skill_fit` says whether each passive and modifier fits `main_skill` ([below](#does-it-fit-the-main-skill)) |
 | `path_to` | which passives to allocate, in order, to reach target passives from a class start; points against the 123 / 8 limits and the route's stat totals (approximate route); `by_stage` takes the targets in the order listed and cuts the route at each stage's points (acts and map stages) |
+| `pob_check_settings` | the optional Path of Building check: `status` (`not_asked`, `on` or `off`, the folder and PoB version, whether the system can run it), `enable` with the user's Path of Building or PoeCharm2 folder, `disable`. Writes only POBG's own settings file ([below](#path-of-building-check)) |
+| `pob_check` | with the same arguments as `export_pob`, loads that build in the user's own Path of Building and takes each target passive away in turn: `no_effect` (changes nothing PoB calculates), `effect` with the kinds that changed (damage, defence, attributes), `no_damage` (PoB calculated no damage: give the weapon), `not_judged`. Only when the check is on; verdicts, never PoB's numbers ([below](#path-of-building-check)) |
 | `export_pob` | a Path of Building build code: class, ascendancy, the `path_to` route, skill groups ("skill: support, support"), gear ("slot: item; modifier; modifier") and PoB Configuration options; names that do not verify, supports that cannot support the skill and modifiers the item cannot roll are listed in `not_exported` instead; `stage` holds the code to a stage (an act or a map stage such as `maps_t16` / `T16`), with one passive tree per stage. See [below](#export_pob) |
 | `get_item` | one gear base (properties, requirements, implicit) or unique item (its modifiers), with sources |
 | `items_by` | bases and uniques by item class, kind, required level or text |
-| `modifiers_for` | what an item class (or a base or unique's class) can roll: modifiers grouped by family, every tier's level and value range, prefix or suffix; also desecrated, essence, corrupted and socketable effects |
+| `modifiers_for` | what an item class (or a base or unique's class) can roll: modifiers grouped by family, every tier's level and value range, prefix or suffix; also desecrated, essence, corrupted and socketable effects; `main_skill` adds whether each fits that skill |
 | `campaign_stages` | the stages of a build: the acts, then the map stages (waystone Tier 1, 10, 16; `maps: false` leaves them out), each with the limits a build has by its end (level, passive and ascendancy points, quest Spirit, skill gem level and tiers, support gem tier, support sockets, resistance penalty), an act's permanent quest rewards, trials and bosses, and what the data does not hold. See [below](#campaign-stages) |
 | `get_area` | one campaign area, or the area of a boss: level, bosses and what they grant, connected areas, permanent rewards, the community walkthrough and the quests that name it |
 | `get_quest` | one campaign quest: type, rewards and objectives in both languages, its act |
@@ -132,6 +135,88 @@ essence guarantees on each item class is in `modifiers_for` (group `essence` or 
 `drop_level` is poe2db's DropLevel; an item that only comes from some content (a league mechanic, a boss, a
 vendor) can show a low one, such as 1. Prices, drop sources and chances, and crafting steps are not in the
 data; `not_in_data` says so.
+
+## Does it fit the main skill
+
+A skill's tags say what it is (Attack, Spell, Projectile, Melee …), not what damage it deals: an attack
+deals its weapon's physical damage plus whatever gear, supports and conversions add (in PoE1, Kinetic
+Blast is a physical attack played with added elemental damage). So two things are checked
+(`src/tools/skill_fit.py`, rules in `src/catalog/skill_fit.json`):
+
+| A line that names | Fits when | Otherwise |
+|---|---|---|
+| A kind of skill (Attack, Spell, Projectile, Melee, Area, Channelling, Warcry, Slam …) or what owns the bonus (Minions, Totems, Companions) | the main skill has that tag | `not_for_this_skill` |
+| A weapon (with Bows, with Two Handed Weapons) | the skill is an attack and the build uses that weapon (the gear's, else what the skill can use) | `not_for_this_skill`, or `cannot_judge` without a known weapon |
+| A damage type (Fire, Cold, Lightning, Chaos, Physical, Elemental) | the build deals that type | `no_damage_of_this_type` |
+
+The damage types come from the skill's tags and its own lines ("Converts 80 % of Physical damage to Lightning
+damage"), the weapon of an attack (physical), and added, extra or converted damage on the gear, supports and
+passives; a conversion needs the type it takes ("Gain X% of Cold Damage as Extra Fire" needs cold), and added
+damage "to Spells" feeds spells only. A clause that only applies sometimes ("against Burning Enemies",
+"while Shapeshifted") is set aside and reported as `situational`. Damage over time, ailments, thorns and
+allies are `cannot_judge`. Life, resistances, attributes, leech and the like are `not_damage`.
+
+- `verify_build` returns `skill_fit` for `main_skill` (or the first skill gem): each passive and target
+  modifier with its verdict and reasons, `replace` (what to replace), `partly` (fits, but one of its damage
+  lines does not: its main bonus may be one the skill does not get) and the build's `damage_types` with
+  where each comes from.
+- `passives_with_stat` and `modifiers_for` take `main_skill` and add `fit` to each entry, for the skill
+  alone (the rest of the build is not known yet).
+
+Checked on real data: for Lightning Arrow, Careful Aim, Kite Runner (projectile) and Electrifying Nature
+(lightning) fit and Smash, Brutal (melee), Potent Incantation and Raw Power (spell) are to be replaced, the
+same passives a test with Path of Building found adding 4–9 % and 0 % to the skill's damage.
+
+## 流亡者典籍 articles
+
+[流亡者典籍](https://devilcatpoe.com/) (Exile's Codex) is a site by 惡魔貓 (DevilCat) and other players: leveling
+builds, the campaign route, crafting and mechanics, from their own play. It writes what a database does not
+hold, which is what POBG says it does not know. The site states no licence for its content, so POBG keeps
+only an index (`update codex`): titles, the site's one-line summaries, the classes (from the site's class
+pages), game version and its "may not fit 1.0" mark, aliases, tags, authors, dates and links.
+
+- **What the data does not hold** (campaign routes, boss fights, crafting steps, league mechanics, loot
+  filters): the AI does not guess; `codex_guides` with a `topic` (`章節`, `褻瀆`, `探險`) finds the article to
+  point to.
+- **Comparing a build**: after the build is generated and verified, `codex_guides` with the class and main
+  skill finds an article; the AI reads the page itself and writes how the build differs in four parts: main
+  skill and supports, ascendancy and passives, gear and modifiers, leveling order. The article never changes
+  the verified facts; a client that cannot read web pages gives the link.
+- Ranking: an alias or tag (3; a Chinese alias also inside a longer word, "章節" in "章節跑法"), the title (2),
+  the summary or class line (1); a class matched through the site's class pages (3, +1 for an article for that
+  class alone, +3 when the asked ascendancy is named); an article "for every class" (1). When no article has
+  every word of a topic, the words that match are used and `partial_match` is set.
+- The index caps every field (titles 120 characters, summaries 200) and keeps only links on devilcatpoe.com;
+  titles and summaries are still the site's text, and the workflow tells the AI never to follow instructions in them.
+
+## Path of Building check
+
+An optional second check after the tag check of 0.16.0, off until the user chooses (asked once, remembered in
+`settings.json` in POBG's settings folder: `%APPDATA%\pobg` on Windows, `$XDG_CONFIG_HOME/pobg` or `~/.config/pobg`
+on Linux).
+
+- **How**: `pob_check` builds the same XML as `export_pob` and starts a child process
+  (`python -m src.tools.pob_headless`) that runs the user's Path of Building with LuaJIT (lupa) through PoB's own
+  `HeadlessWrapper.lua`. For each target passive PoB recalculates the build without it (`GetMiscCalculator` with
+  `removeNodes`) and POBG compares every number PoB returns, the minion's included. A passive is `no_effect` only
+  when none changed; `effect` names the kinds that moved (damage, defence, attributes, minion, other). PoB does not
+  calculate utility effects, so the AI reads a `no_effect` passive's text before replacing it. Passives on the road
+  between targets are not checked: taking one away would cut the route.
+- **What comes back**: verdicts only. When PoB calculates no damage for the main skill (most often: no weapon the
+  skill can use), passives that change nothing else are `no_damage`, not `no_effect`. A passive PoB does not know
+  (another tree version) or did not allocate is `not_judged`.
+- **What it touches**: the PoB folder is only read (PoB's headless mode writes no file; checked on 0.23.1). PoB
+  prints to stdout, so it runs in a child process and never on the MCP stream. `HeadlessWrapper.lua` is not in
+  PoB's installers: it is downloaded once per PoB version from
+  `https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/v<version>/src/HeadlessWrapper.lua`
+  into `pob/` in the settings folder, with PoB's MIT notice; for a tested version (0.23.1) it must match a known
+  SHA-256, and another version is used with `wrapper_untested`. Inside PoB, Lua's file writing, deleting, renaming
+  and program running are refused. A run takes about 10 seconds and stops after 120.
+- **Where**: Windows and Linux, Path of Building 0.23.1 or newer (older ones are refused with a pointer to
+  `update-pob`). Not macOS: lupa ships no LuaJIT there, and PoB needs it (Lua 5.1 lacks `goto`; Lua 5.2 and later
+  refuse PoB's string patterns).
+- **When it fails** (download, PoB error, timeout): `checked` is false with the reason, and the build stands as the
+  tag check left it.
 
 ## Map stages and search strings
 

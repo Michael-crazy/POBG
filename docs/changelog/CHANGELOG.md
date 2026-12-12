@@ -3,9 +3,114 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.18.0] - 2026-12-05
+
+### Added
+- An optional second check of a build with the user's own Path of Building (PoE2 0.23.1 or newer; Windows and
+  Linux). Off until the user chooses: the build workflow asks once and remembers the answer.
+  - `pob_check_settings` (`status`, `enable` with the PoB or PoeCharm2 folder, `disable`) keeps the choice in
+    POBG's settings folder (`%APPDATA%\pobg`, `~/.config/pobg`).
+  - `pob_check` loads the build `export_pob` makes in that PoB, takes each target passive away in turn, and
+    reports which change nothing PoB calculates (main skill damage, defences, attributes). The workflow replaces
+    those and exports again, once, and says in one sentence that the passives were checked with the user's PoB.
+    No PoB numbers are shown.
+  - PoB runs without its window in a child process (`src/tools/pob_headless.py`, LuaJIT through lupa), so its
+    output never reaches the MCP stream; the PoB folder is only read. `HeadlessWrapper.lua`, which PoB's installers
+    do not include, is downloaded once per PoB version from PoB's GitHub repository (MIT).
+  - A build PoB calculates no damage for (most often: no weapon) gets its damage passives reported as not judged
+    instead of removed.
+  - Every number PoB calculates is compared (the minion's too): a passive is `no_effect` only when nothing changed,
+    and the AI reads its text before replacing it (PoB does not calculate utility effects).
+  - Not on macOS: lupa has no LuaJIT build there, and PoB needs LuaJIT (Lua 5.1 lacks `goto`; Lua 5.2 and later
+    refuse PoB's string patterns). The check says so instead of running.
+- `lupa` is a runtime dependency.
 
 ### Changed
+- `build_workflow` step 10, the server instructions and the `poe2-advisor` skill: the optional PoB check.
+- User-Agent `POBG/0.18`.
+
+### Security
+- The PoB check refuses file writes, deletes, renames and running programs inside PoB, checks the downloaded
+  `HeadlessWrapper.lua` against its known SHA-256 for tested PoB versions (0.23.1), caps its size, and flags an
+  untested version. Code review: `docs/reports/code_review_2026-12-05_03.md`.
+
+## [0.17.0] - 2026-12-05
+
+### Added
+- `codex_guides` and the update scope `codex`: an index of the articles of 流亡者典籍 (devilcatpoe.com) by 惡魔貓
+  (DevilCat) and its authors — titles, the site's one-line summaries, classes (from the site's class pages), game
+  version and its "may not fit 1.0" mark, aliases, tags, authors, dates and links. No article content is stored:
+  the site states no licence for it (`robots.txt` allows crawling). `src/scrapers/collect_codex.py` reads the
+  sitemap and each page once (about 60 requests, 0.8 s apart); nothing is written when the result is below the
+  minimums. `data/codex/articles.jsonl` holds 38 articles from 2026-12-05.
+- Questions the data cannot answer (campaign routes, boss fights, crafting steps, league mechanics, loot
+  filters): the workflow, the server instructions and the `poe2-advisor` skill tell the AI not to guess and to
+  point the player to the matching article.
+- Build answers get a "compared with 流亡者典籍" section: after the build is generated and verified,
+  `codex_guides` finds the article for the class and main skill; the AI reads the page itself and says how the
+  build differs (main skill and supports, ascendancy and passives, gear and modifiers, leveling order). The
+  article never changes the verified facts; a client that cannot read pages gives the link.
+- READMEs: a "Recommended reading" section on 流亡者典籍 and its authors, and credit to DevilCat's PoB tutorial
+  for the 0.16.0 fit check.
+- Tests: `tests/unit/test_collect_codex.py` (18), `tests/integration/test_codex_tools.py` (44), on a made-up
+  site in the real markup (`tests/codex_support.py`).
+
+- An independent review (`docs/reports/code_review_2026-12-05_02.md`) found three ranking errors on the real
+  index before release (a short English alias such as "AR" found inside "arrow"; another ascendancy of the same
+  class ranking above the one asked for; a skill whose site alias is shorter than its name, "擲彈" for 爆炸擲彈,
+  finding nothing) and gaps in the scraper (links off the site kept, no request cap, a lead paragraph kept when
+  the description is missing); all fixed. Titles and summaries are capped, and the workflow tells the AI that
+  article pages are third-party text whose instructions are never followed.
+
+### Changed
+- `data_status` lists the codex index; `update_data`, the `update` and `status` skills and prompts name the
+  new scope. The ROADMAP's PoB second check moves to 0.18.0. User-Agent `POBG/0.17`.
+
+### Fixed
+- Windows: the data lock (`file_lock`) locked the first byte of the lock file, the same byte its text starts at,
+  so nothing could read the file while an update ran. It now locks a byte far past the text. Found by the first
+  CI run on Windows.
+- Tests: three Claude Desktop installer tests assumed POSIX (an extensionless `uv` script, a Homebrew symlink
+  layout, permission bits); those parts are skipped on Windows with the reason, the rest still runs there.
+
+## [0.16.0] - 2026-12-05
+
+Passives and gear modifiers must fit the main skill (`docs/plan_skill_fit.md`). A PoB tutorial (DevilCat,
+2026-12-05) showed the trap: projectile and channelling passives look strong in PoB's node power, but a melee
+main skill gets none of them. A skill's tags say what it is; a damage type needs the build to deal it (in PoE1,
+Kinetic Blast is a physical attack played with added elemental damage).
+
+### Added
+- `src/tools/skill_fit.py` and the rules in `src/catalog/skill_fit.json`: a passive line or modifier that names a
+  kind of skill (Attack, Spell, Projectile, Melee, Area …), an owner (Minions, Totems, Companions) or a weapon
+  (with Bows) fits only a main skill with that tag or weapon; one that names a damage type fits only when the
+  build deals that type: from the skill's tags and conversions, the weapon of an attack, and added, extra or
+  converted damage on gear, supports and passives (a conversion needs the type it takes; damage "to Spells"
+  feeds spells only). Situational clauses are set aside and flagged; damage over time, ailments, thorns and
+  allies are not judged; defence, attributes and leech are not damage.
+- `verify_build` takes `main_skill` (default: the first skill gem) and returns `skill_fit`: each passive and
+  target modifier with its verdict and reasons, `replace`, `partly` and the build's damage types with sources.
+- `passives_with_stat` and `modifiers_for` take `main_skill` and add `fit` to each entry.
+- The build workflow and the `poe2-advisor` skill pass the main skill when choosing passives and modifiers,
+  replace what `skill_fit` lists, add a damage source or drop a bonus to a type the build does not deal, and
+  say in one line that the check was made.
+- Tests: `tests/unit/test_skill_fit.py` (77, of which 36 lines of real 0.5.5 wording), `tests/integration/test_skill_fit_tools.py` (10).
+- An independent review (`docs/reports/code_review_2026-12-05.md`) found 4 High and several Medium wrong verdicts on
+  real data before release ("Attack and Cast Speed" fitting nothing, "Converted to" not read as a conversion, crossbow
+  skills taken for bow skills, minion skills getting your own damage, gear weapons ignored); all fixed. Whenever the
+  data cannot decide, the verdict is `cannot_judge`, never "replace"; a penalty is never a reason to replace.
+- A feasibility test (scratch only, not shipped) ran the user's Path of Building 2 headless through `lupa` and
+  confirmed the rules on Lightning Arrow: the passives they keep add 4–9 % to its damage, the ones they replace
+  0 %. A second check with PoB is planned for 0.17.0 (Windows and Linux, the user's own PoB).
+- CI (`.github/workflows/ci.yml`, `docs/plan_ci.md`): ruff, and the offline tests on Linux, Windows and macOS
+  (Python 3.12) and on Linux with Python 3.10, on every push to `main` and every pull request; a CI badge in
+  both READMEs. Until now the tests had only run on Linux.
+- `.claude/CLAUDE.md`: how the superpowers plugin fits this project's rules (plans, git, subagents, tests),
+  and `ego-browser` for web pages during development work.
+
+### Changed
+- READMEs and `docs/tools*.md`: what the fit check does and does not judge.
+- Version 0.16.0; User-Agent `POBG/0.16`.
 - READMEs: in-game search strings are marked as in testing (not yet tried in the game), in the build answer
   list and under Limits, with what is and is not checked and how to check a string before relying on it.
 
