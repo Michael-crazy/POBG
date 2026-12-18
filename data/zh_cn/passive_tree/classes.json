@@ -1,7 +1,7 @@
 {
-  "version": "4.5",
-  "source_url": "https://poe2db.tw/data/passive-skill-tree/4.5/data_cn.json",
-  "fetched_at": "2026-11-20T19:34:43.726007+00:00",
+  "version": "1.0",
+  "source_url": "https://poe2db.tw/data/passive-skill-tree/1.0/data_cn.json",
+  "fetched_at": "2026-12-18T11:35:27.219677+00:00",
   "points": {
     "passive": 123,
     "ascendancy": 8
@@ -54,11 +54,6 @@
           "pob_id": "Ranger1"
         },
         {
-          "id": "Ranger2",
-          "name": "[DNT-UNUSED] Piscator",
-          "name_zh_tw": "秘法射手"
-        },
-        {
           "id": "Ranger3",
           "name": "Pathfinder",
           "name_zh_tw": "追猎者",
@@ -70,6 +65,54 @@
         "str": 7,
         "dex": 15,
         "int": 7
+      }
+    },
+    {
+      "name": "Duelist",
+      "name_zh_tw": "决斗者",
+      "ascendancies": [
+        {
+          "id": "Duelist1",
+          "name": "Master at Arms",
+          "name_zh_tw": "萬兵之主",
+          "pob_id": "Duelist1"
+        },
+        {
+          "id": "Duelist2",
+          "name": "Knight",
+          "name_zh_tw": "斷罪驍騎",
+          "pob_id": "Duelist2"
+        }
+      ],
+      "pob_id": 3,
+      "base_attributes": {
+        "str": 11,
+        "dex": 11,
+        "int": 7
+      }
+    },
+    {
+      "name": "Shadow",
+      "name_zh_tw": "暗影",
+      "ascendancies": [
+        {
+          "id": "Shadow1",
+          "name": "Assassin",
+          "name_zh_tw": "刺客",
+          "pob_id": "Shadow1"
+        },
+        {
+          "id": "Shadow2",
+          "name": "Infiltrator",
+          "name_zh_tw": "潛伏者",
+          "pob_id": "Shadow2"
+        }
+      ],
+      "pob_id": 4,
+      "base_attributes": {
+        "str": 7,
+        "dex": 11,
+        "int": 11
       }
     },
     {
@@ -237,11 +280,6 @@
           "name": "Shaman",
           "name_zh_tw": "萨满",
           "pob_id": "Druid2"
-        },
-        {
-          "id": "Druid3",
-          "name": "[DNT-UNUSED] Wildfowler",
-          "name_zh_tw": "荒野之心"
         }
       ],
       "pob_id": 11,
