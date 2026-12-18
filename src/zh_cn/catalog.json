@@ -34,6 +34,14 @@
         "timeless": {"ids": {"zh-tw": "永恒珠宝核心天赋"}}
       }
     },
+    "pob2_tree": {
+      "version": "1_0",
+      "notes": "zh_cn: the PoE2 Build Assistant's pinned PoB ships TreeData/1_0 as tree.lua only; its data step (ops/pobg_data.py) writes the tree as JSON into the collector cache, so the url is not fetched."
+    },
+    "passive_tree_data": {
+      "version": "1.0",
+      "notes": "zh_cn: poe2db's 1.0 data_cn.json has English names; the assistant's data step writes the Chinese file from its own passive table (data/terms/pob-localization/passives.json) instead."
+    },
     "atlas": {
       "panes": {
         "zh-tw": {

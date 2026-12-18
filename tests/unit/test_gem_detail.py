@@ -135,3 +135,18 @@ def test_bare_level_requirement_not_weapon(spec):
 def test_hidden_stats_excluded_from_extra_properties(skill):
     assert "is area damage [1]" not in skill["extra_properties"]
     assert len(skill["extra_properties"]) == 2
+
+
+def test_1_0_name_value_cards_give_attributes(spec):
+    # PoE2DB 1.0 shows a gem's attributes as name-value cards instead of a table.
+    cards = ('<div class="card name-value"><div class="name">Id</div><div class="value">HeraldOfAsh</div></div>'
+             '<div class="card name-value"><div class="name">BaseType</div><div class="value">Herald of Ash</div></div>'
+             '<div class="card name-value"><div class="name">ItemType</div>'
+             '<div class="value">Metadata/Items/Gems/SkillGemHeraldOfAsh</div></div>')
+    page = html("detail_spirit.html").replace(
+        '<table><tr><td>Id</td><td>HeraldOfAsh</td></tr><tr><td>BaseType</td><td>Herald of Ash</td></tr>'
+        '<tr><td>ItemType</td><td>Metadata/Items/Gems/SkillGemHeraldOfAsh</td></tr></table>', cards)
+    assert cards in page
+    rec = parse_detail(page, spec, "Herald_of_Ash", "spirit_gem")
+    assert rec["game_id"] == "HeraldOfAsh"
+    assert rec["item_type"] == "Metadata/Items/Gems/SkillGemHeraldOfAsh"

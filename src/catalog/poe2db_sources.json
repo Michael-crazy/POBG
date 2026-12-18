@@ -24,10 +24,10 @@
   },
   "shared_selectors": {
     "tab_pane": "div.tab-pane[id]",
-    "gem_anchor": "a[data-hover*='GemEffects_hover'][href^='/{lang_path}/']",
+    "gem_anchor": "a[data-hover*='GemEffects_hover'][href^='/{lang_path}/'], a.gem_red[href^='/{lang_path}/'], a.gem_green[href^='/{lang_path}/'], a.gem_blue[href^='/{lang_path}/'], a.gem_white[href^='/{lang_path}/'], a.gemitem[href^='/{lang_path}/']",
     "gem_row": "tr[data-filters]",
     "gem_tags_block": "div.gem_tags",
-    "tag_anchor": "a.KeywordPopups[href]",
+    "tag_anchor": "a.KeywordPopups[href], span.KeywordPopups",
     "popup": ".newItemPopup.GemPopup",
     "popup_name": ".itemName:not(.typeLine) .lc",
     "popup_typeline": ".itemName.typeLine .lc",
@@ -38,7 +38,7 @@
     "explicit_mod": ".explicitMod",
     "hidden_stat": "span.secondary.collapse",
     "quality_mod": ".qualityMod",
-    "gem_tags": "a.GemTags",
+    "gem_tags": "a.GemTags, span.KeywordPopups",
     "item_classes": "a.ItemClasses",
     "level_table_headers": [
       "Level",
@@ -538,30 +538,26 @@
           ]
         },
         {
-          "slug": "Shields",
+          "slug": "Tower_Shields",
           "group": "off_hand",
           "roles": [
-            "items"
-          ]
-        },
-        {
-          "slug": "Shields_str",
-          "group": "off_hand",
-          "roles": [
+            "items",
             "mods"
           ]
         },
         {
-          "slug": "Shields_str_dex",
+          "slug": "Crest_Shields",
           "group": "off_hand",
           "roles": [
+            "items",
             "mods"
           ]
         },
         {
-          "slug": "Shields_str_int",
+          "slug": "Targes",
           "group": "off_hand",
           "roles": [
+            "items",
             "mods"
           ]
         },

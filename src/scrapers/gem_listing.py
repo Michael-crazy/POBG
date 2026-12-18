@@ -7,8 +7,11 @@ language-independent.
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import asdict, dataclass, field
+from functools import lru_cache
+from pathlib import Path
 
 from bs4 import Tag
 
@@ -21,7 +24,14 @@ from src.scrapers.common import clean_text, find_section, make_soup, slug_from_h
 
 _TIER_RE = re.compile(r"^\s*\((\d+)\)")
 _COLOUR_BY_CLASS = {"gem_red": "str", "gem_green": "dex", "gem_blue": "int", "gem_white": "none"}
-_GEM_ANCHOR_ANY = "a[data-hover*='GemEffects_hover']"
+# PoE2DB 1.0 (2026-12) hovers are opaque "?s=" links, so a gem anchor is also known by its colour class.
+_GEM_CLASSES = ("gem_red", "gem_green", "gem_blue", "gem_white", "gemitem")
+# 1.0 tags are <span class="KeywordPopups"> without a link: their slug comes from the tags the earlier
+# listings recorded with links (name -> slug), else from the name.
+_BASE_DIR = Path(__file__).resolve().parent.parent.parent
+_LISTINGS = ("skill_gems/Skill_Gems_Listing.jsonl", "spirit_gems/Spirit_Gems_Listing.jsonl",
+             "support_skill_gems/Support_Gems_Listing.jsonl")
+_GEM_ANCHOR_ANY = "a[data-hover*='GemEffects_hover'], " + ", ".join(f"a.{c}" for c in _GEM_CLASSES)
 _NAV_SLUGS = {"Skill_Gems", "Spirit_Gems", "Support_Gems", "Gem", "Meta_Skill_Gem", "Lineage_Supports"}
 
 # ---------------------------------------------------------------------------
@@ -112,7 +122,8 @@ def _row_from_anchor(anchor: Tag, tag_sel: str) -> ListingRow | None:
         name=name,
         tier=int(tier_match.group(1)) if tier_match else None,
         attribute_colour=_colour(anchor),
-        tag_slugs=_dedupe(slug_from_href(a.get("href")) for a in tag_anchors),
+        tag_slugs=_dedupe(slug_from_href(a.get("href")) or _tag_slug(clean_text(a.get_text(" ", strip=True)))
+                          for a in tag_anchors),
         tag_names=_dedupe(clean_text(a.get_text(" ", strip=True)) for a in tag_anchors),
         row_text=_summary_text(trailing_text, tier_match),
     )
@@ -141,8 +152,32 @@ def _summary_text(after_name: str, tier_match: re.Match | None) -> str | None:
     return text or None
 
 
+@lru_cache(maxsize=1)
+def _known_tag_slugs() -> dict[str, str]:
+    known: dict[str, str] = {}
+    for rel in _LISTINGS:
+        for base in (_BASE_DIR / "data", _BASE_DIR / "data" / "zh_cn"):
+            path = base / rel
+            if not path.exists():
+                continue
+            for line in path.read_text(encoding="utf-8").splitlines():
+                rec = json.loads(line) if line.strip() else {}
+                names, slugs = rec.get("tag_names") or [], rec.get("tag_slugs") or []
+                if len(names) == len(slugs):
+                    for name, slug in zip(names, slugs):
+                        known.setdefault(name, slug)
+    return known
+
+
+def _tag_slug(name: str) -> str | None:
+    if not name:
+        return None
+    return _known_tag_slugs().get(name) or re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_") or None
+
+
 def _is_gem_anchor(node: Tag) -> bool:
-    return node.name == "a" and "GemEffects_hover" in (node.get("data-hover") or "")
+    return node.name == "a" and ("GemEffects_hover" in (node.get("data-hover") or "")
+                                 or any(c in _GEM_CLASSES for c in node.get("class", [])))
 
 
 def _colour(anchor: Tag) -> str | None:

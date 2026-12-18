@@ -74,7 +74,26 @@ def acronym_slugs(soup, spec: Spec) -> list[str]:
         cells = tr.find_all("td")
         if len(cells) >= 2 and clean_text(cells[0].get_text(" ", strip=True)) == key:
             return [s for s in (slug_from_href(a.get("href")) for a in cells[1].select("a[href]")) if s]
+    for name, value in _name_value_nodes(soup):    # PoE2DB 1.0 (2026-12): name/value cards
+        if clean_text(name.get_text(" ", strip=True)) == key:
+            return [s for s in (slug_from_href(a.get("href")) for a in value.select("a[href]")) if s]
     return []
+
+
+def _name_value_nodes(soup):
+    for card in soup.select("div.name-value"):
+        name, value = card.select_one("div.name"), card.select_one("div.value")
+        if name is not None and value is not None:
+            yield name, value
+
+
+def name_value_cards(soup) -> dict[str, str]:
+    """PoE2DB 1.0 detail pages list a gem's attributes (Id, ItemType, Acronym, ...) as
+    <div class="card name-value"><div class="name">Id</div><div class="value">Contagion</div></div>."""
+    pairs: dict[str, str] = {}
+    for name, value in _name_value_nodes(soup):
+        pairs.setdefault(clean_text(name.get_text(" ", strip=True)), clean_text(value.get_text(" ", strip=True)))
+    return pairs
 
 
 # ---------------------------------------------------------------------------

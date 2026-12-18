@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup, Tag
 
 from src.catalog.spec import Spec
 from src.scrapers.common import clean_text, make_soup, node_text, now_iso, parse_range, slug_from_href
-from src.scrapers.hover import acronym_slugs, keyword_refs
+from src.scrapers.hover import acronym_slugs, keyword_refs, name_value_cards
 
 # ---------------------------------------------------------------------------
 # CONSTANTS
@@ -243,7 +243,9 @@ def _parse_attribute_table(soup: BeautifulSoup, spec: Spec) -> dict[str, str]:
                 pairs[cells[0]] = cells[1]
         if key_name in pairs:
             return pairs
-    return {}
+    pairs = name_value_cards(soup)          # PoE2DB 1.0 (2026-12): the attributes are name/value cards
+    pairs = {k: v for k, v in pairs.items() if k in _ATTRIBUTE_FIELDS}
+    return pairs if key_name in pairs else {}
 
 
 # ---------------------------------------------------------------------------

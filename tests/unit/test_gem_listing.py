@@ -117,3 +117,23 @@ def test_listing_row_as_dict():
     d = ListingRow(slug="a", name="A", tier=1, attribute_colour=None).as_dict()
     assert d == {"slug": "a", "name": "A", "tier": 1, "attribute_colour": None,
                  "tag_slugs": [], "tag_names": [], "row_text": None}
+
+
+LISTING_1_0 = """<div id="SkillGems" class="tab-pane fade"><table><tbody>
+<tr data-filters="Spell AoE Contagion"><td><a class="gem_blue" data-hover="?s=AAA" href="/us/Contagion"><img alt="x" /></a>
+<td><a class="gem_blue" data-hover="?s=AAA" href="/us/Contagion">Contagion</a> (1)<div class="gem_tags small">
+<span class="KeywordPopups" data-hover="?s=BBB">Spell</span>, <span class="KeywordPopups" data-hover="?s=CCC">Brand New Tag</span></div>
+<tr data-filters="Cyclone"><td><a class="gemitem" data-hover="?s=DDD" href="/us/Cyclone">Cyclone</a> (7)<div class="gem_tags small"></div>
+</tbody></table></div>"""
+
+
+def test_1_0_listing_with_opaque_hovers_and_unlinked_tags(spec, monkeypatch):
+    # PoE2DB 1.0 (2026-12): hovers are "?s=" tokens and tags are spans without links.
+    from src.scrapers import gem_listing
+    monkeypatch.setattr(gem_listing, "_known_tag_slugs", lambda: {"Spell": "Spells"})
+    rows = by_slug(parse_listing(LISTING_1_0, spec, "skill_gems_listing", "en"))
+    assert sorted(rows) == ["Contagion", "Cyclone"]
+    assert (rows["Contagion"].tier, rows["Contagion"].attribute_colour) == (1, "int")
+    assert rows["Contagion"].tag_slugs == ["Spells", "Brand_New_Tag"]
+    assert rows["Contagion"].tag_names == ["Spell", "Brand New Tag"]
+    assert (rows["Cyclone"].tier, rows["Cyclone"].attribute_colour) == (7, None)
