@@ -1,8 +1,8 @@
 {
  "format": 1,
- "built_at": "2026-12-18T11:36:31Z",
+ "built_at": "2026-12-18T14:24:18Z",
  "generator": "PoE2-Build-Assistant ops/pobg_data.py",
- "assistant_commit": "a9a759fc1035235c81b89d8d3aa76d2d61768df2",
+ "assistant_commit": "ebacc2cf76b3146a745b4114e3f7fb29d710e5d8",
  "pob_commit": "5b7c328629d26cdf135ca9fb7cbbeadac377446f",
  "engine_commit": "5b7c328629d26cdf135ca9fb7cbbeadac377446f",
  "tree_version": "1_0",
