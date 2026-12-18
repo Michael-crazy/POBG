@@ -50,6 +50,8 @@ def parse_detail(html: str, spec: Spec, slug: str, kind: str, lang: str = "en") 
         warnings.append("no_popup")
     else:
         _fill_from_popup(record, popup, spec, kind, warnings)
+        if record["cost"] is None:
+            record["cost"] = _hybrid_cost(popup)
 
     level_table = _find_level_table(soup, spec)
     record["level_effects"] = _parse_level_effects(level_table)
@@ -222,6 +224,17 @@ def _parse_level_effects(table: Tag | None) -> list[dict]:
             continue
         rows.append({headers[i] if i < len(headers) else f"col{i}": cells[i] for i in range(len(cells))})
     return rows
+
+
+def _hybrid_cost(popup: Tag) -> str | None:
+    """PoE2DB 1.0 shows the cost of some skills (ammunition, for one) only in a secondary
+    stat set: <div class="hybridProperty">Cost: <span>(2—17) Mana</span></div>."""
+    for div in popup.select("div.hybridProperty"):
+        raw = node_text(div)
+        label, _, value = raw.partition(":")
+        if label.strip() in ("Cost", "Reservation") and value.strip():
+            return value.strip()
+    return None
 
 
 def _mana_multiplier(table: Tag) -> str | None:

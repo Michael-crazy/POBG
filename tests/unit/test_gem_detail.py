@@ -150,3 +150,12 @@ def test_1_0_name_value_cards_give_attributes(spec):
     rec = parse_detail(page, spec, "Herald_of_Ash", "spirit_gem")
     assert rec["game_id"] == "HeraldOfAsh"
     assert rec["item_type"] == "Metadata/Items/Gems/SkillGemHeraldOfAsh"
+
+
+def test_1_0_cost_from_hybrid_stat_set(spec):
+    # Ammunition skills on PoE2DB 1.0 show their cost only in a secondary stat set.
+    page = html("detail_skill.html").replace(
+        '<div class="property">Cost: (14 — 97) Mana</div>',
+        '<div class="hybridProperty">Cost: <span class="colourDefault">(2—17) Mana</span></div>')
+    assert "hybridProperty" in page
+    assert parse_detail(page, spec, "Leap_Slam", "skill_gem")["cost"] == "(2—17) Mana"

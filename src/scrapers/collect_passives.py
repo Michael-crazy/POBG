@@ -381,10 +381,18 @@ def classes_doc(tree_data: dict, nodes: list[dict], fetched_at: str, pob_ids: di
            "fetched_at": fetched_at,
            "points": {"passive": points.get("totalPoints"), "ascendancy": points.get("ascendancyPoints")},
            "classes": classes}
+    if not points and pob_quests is not None and pob_quests.get("acts"):
+        doc["points"] = pob_points(pob_quests["acts"])
     if pob_quests is not None:
         doc["pob_level_acts"] = pob_quests["acts"]
         doc["pob_spirit_quests"] = pob_quests["spirit"]   # Spirit quest rewards by the level they come at
     return doc
+
+
+def pob_points(acts: list[dict]) -> dict:
+    """PoE2DB's 1.0 tree data has no point totals; use Path of Building's own rule
+    (Build.lua: 99 level points plus the last act's quest points, 8 ascendancy points)."""
+    return {"passive": 99 + acts[-1]["quest_points"], "ascendancy": 8}
 
 
 def attach_cards(nodes: dict[str, dict], cards: dict[str, dict[str, PassiveCard]], spec: Spec) -> dict:

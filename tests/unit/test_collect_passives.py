@@ -808,3 +808,9 @@ def test_every_built_node_carries_the_build_time(caches):
     nodes, _, summary = cp.build(mini_spec(), fetch=no_network, offline=True, pob2_cache=pob2, page_cache=pages,
                                  tree_data_cache=tree_cache(pob2))
     assert summary["built_at"] and {n["fetched_at"] for n in nodes} == {summary["built_at"]}
+
+
+def test_pob_points_when_tree_data_has_none():
+    # PoE2DB 1.0 tree data dropped "points"; Path of Building counts 99 + the last act's quest points.
+    assert cp.pob_points([{"level": 64, "quest_points": 22}, {"level": 62, "quest_points": 24}]) == \
+        {"passive": 123, "ascendancy": 8}
