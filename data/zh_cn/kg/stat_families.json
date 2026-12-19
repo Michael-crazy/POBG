@@ -136,10 +136,10 @@
   "name_zh_tw": "闪电伤害提高 #%"
  },
  "minions damage": {
-  "count": 55,
+  "count": 56,
   "parent": "minions damage",
   "kinds": {
-   "increased": 55
+   "increased": 56
   },
   "examples": [
    "Minions deal 10% increased Damage",
@@ -2448,6 +2448,18 @@
   ],
   "name_zh_tw": "危害伤害提高 #%"
  },
+ "grants passive skill point": {
+  "count": 7,
+  "parent": "grants passive skill point",
+  "kinds": {
+   "grant": 7
+  },
+  "examples": [
+   "Grants 1 Passive Skill Point",
+   "Grants 4 Passive Skill Point"
+  ],
+  "name_zh_tw": "赋予 # 天赋点数"
+ },
  "damage if you've consumed a frenzy charge in the past # seconds": {
   "count": 7,
   "parent": "damage",
@@ -2603,17 +2615,16 @@
   ],
   "name_zh_tw": "击退距离提高 #%"
  },
- "spirit reservation efficiency of skills": {
+ "spirit reservation efficiency": {
   "count": 6,
-  "parent": "spirit reservation efficiency of skills",
+  "parent": "spirit reservation efficiency",
   "kinds": {
-   "increased": 5,
-   "reduced": 1
+   "increased": 6
   },
   "examples": [
-   "5% increased Spirit Reservation Efficiency of Skills",
-   "20% reduced Spirit Reservation Efficiency of Skills",
-   "2% increased Spirit Reservation Efficiency of Skills"
+   "5% increased Spirit Reservation Efficiency",
+   "-20% increased Spirit Reservation Efficiency",
+   "2% increased Spirit Reservation Efficiency"
   ],
   "name_zh_tw": "技能的精魂保留效能提高 #%"
  },
@@ -2668,18 +2679,18 @@
   ],
   "name_zh_tw": "召唤生物有 #% 元素抗性"
  },
- "chance to pierce an enemy": {
+ "surpassing chance to pierce a target": {
   "count": 6,
-  "parent": "chance to pierce an enemy",
+  "parent": "surpassing chance to pierce a target",
   "kinds": {
-   "chance": 6
+   "text": 6
   },
   "examples": [
-   "50% chance to Pierce an Enemy",
-   "15% chance to Pierce an Enemy",
-   "30% chance to Pierce an Enemy"
+   "+50% Surpassing chance to Pierce a target",
+   "+15% Surpassing chance to Pierce a target",
+   "+30% Surpassing chance to Pierce a target"
   ],
-  "name_zh_tw": "#% chance to Pierce an Enemy"
+  "name_zh_tw": "#% Surpassing chance to Pierce a target"
  },
  "evasion rating while moving": {
   "count": 6,
@@ -3344,17 +3355,6 @@
    "20% increased Evasion Rating while Surrounded"
   ],
   "name_zh_tw": "被包围时闪避值提高 #%"
- },
- "grants passive skill point": {
-  "count": 5,
-  "parent": "grants passive skill point",
-  "kinds": {
-   "grant": 5
-  },
-  "examples": [
-   "Grants 1 Passive Skill Point"
-  ],
-  "name_zh_tw": "赋予 # 天赋点数"
  },
  "archon recovery period expires": {
   "count": 5,
@@ -8349,7 +8349,7 @@
    "more": 1
   },
   "examples": [
-   "Dodging can expend up to 3 Owl Feathers, granting Primal Bounty 100% more"
+   "Dodging can expend up to 2 Owl Feathers, granting Primal Bounty 100% more"
   ],
   "name_zh_tw": "Dodging can expend up to # Owl Feathers, granting Primal Bounty #% more"
  },
@@ -8496,16 +8496,16 @@
   ],
   "name_zh_tw": "击败敌人时，伙伴有 #% 的几率获得猛攻"
  },
- "conduit of the stormy seas also triggers brinerot arc when you use a strike within the its radius": {
+ "conduit of the stormy seas also triggers brinerot arc when you use a strike within its radius": {
   "count": 1,
   "parent": "conduit of the stormy seas also triggers brinerot arc",
   "kinds": {
    "text": 1
   },
   "examples": [
-   "Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within the its radius"
+   "Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within its radius"
   ],
-  "name_zh_tw": "Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within the its radius"
+  "name_zh_tw": "Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within its radius"
  },
  "elemental damage if you've chilled an enemy recently": {
   "count": 1,
@@ -8518,16 +8518,16 @@
   ],
   "name_zh_tw": "若你近期内使敌人冰缓，则元素伤害提高 #%"
  },
- "critical damage bonus for each enemy you've pinned in the past # seconds": {
+ "critical damage bonus for each enemy you've pinned in the past # seconds, up to #%": {
   "count": 1,
   "parent": "critical damage bonus",
   "kinds": {
    "increased": 1
   },
   "examples": [
-   "10% increased Critical Damage Bonus for each Enemy you've Pinned in the past 8 seconds"
+   "10% increased Critical Damage Bonus for each Enemy you've Pinned in the past 8 seconds, up to 50%"
   ],
-  "name_zh_tw": "#% increased Critical Damage Bonus for each Enemy you've Pinned in the past # seconds"
+  "name_zh_tw": "#% increased Critical Damage Bonus for each Enemy you've Pinned in the past # seconds, up to #%"
  },
  "gain immunity to an elemental ailment if you have more socketed support gems of one colour than any other:": {
   "count": 1,
@@ -9892,6 +9892,17 @@
    "Charms gain 0.2 charges per Second"
   ],
   "name_zh_tw": "咒符每秒获得 # 次充能"
+ },
+ "can allocate passive skills from the sorceress's starting point": {
+  "count": 1,
+  "parent": "can allocate passive skills",
+  "kinds": {
+   "text": 1
+  },
+  "examples": [
+   "Can Allocate Passive Skills from the Sorceress's starting point"
+  ],
+  "name_zh_tw": "Can Allocate Passive Skills from the Sorceress's starting point"
  },
  "gain reaper's touch per power of slain rare or unique enemies": {
   "count": 1,
@@ -11664,27 +11675,16 @@
   ],
   "name_zh_tw": "你进入血姿态时获得费欧普罗斯冠军，持续 # 秒"
  },
- "your melee totems can be overgrown": {
+ "your melee totems can be overgrown nskills used by overgrown totems have:": {
   "count": 1,
-  "parent": "your melee totems can be overgrown",
+  "parent": "your melee totems can be overgrown nskills used by overgrown totems have:",
   "kinds": {
    "text": 1
   },
   "examples": [
-   "Your Melee Totems can be Overgrown"
+   "Your Melee Totems can be Overgrown nSkills used by Overgrown Totems have:"
   ],
-  "name_zh_tw": "你的近戰圖騰可以被過度生長"
- },
- "skills used by overgrown totems have:": {
-  "count": 1,
-  "parent": "skills used by overgrown totems have:",
-  "kinds": {
-   "text": 1
-  },
-  "examples": [
-   "Skills used by Overgrown Totems have:"
-  ],
-  "name_zh_tw": "由過度生長的圖騰所使用的技能擁有："
+  "name_zh_tw": "Your Melee Totems can be OvergrownnSkills used by Overgrown Totems have:"
  },
  "slams chance to cause an additional aftershock": {
   "count": 1,
@@ -17625,6 +17625,17 @@
    "Herald Skills have 25% increased Area of Effect"
   ],
   "name_zh_tw": "捷技能的效果区域提高 #%"
+ },
+ "can allocate passive skills from the warrior's starting point": {
+  "count": 1,
+  "parent": "can allocate passive skills",
+  "kinds": {
+   "text": 1
+  },
+  "examples": [
+   "Can Allocate Passive Skills from the Warrior's starting point"
+  ],
+  "name_zh_tw": "Can Allocate Passive Skills from the Warrior's starting point"
  },
  "stun buildup with critical hits": {
   "count": 1,
