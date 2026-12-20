@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-18T14:24:55.253356+00:00",
+ "fetched_at": "2026-12-20T08:46:54.717524+00:00",
  "pages": [
   {
    "slug": "Claws",
@@ -2510,7 +2510,7 @@
   {
    "slug": "Charms",
    "label": "Charms",
-   "label_zh_tw": "Charms",
+   "label_zh_tw": "咒符",
    "group": "charm",
    "attributes": [],
    "bases": [

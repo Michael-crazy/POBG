@@ -8505,7 +8505,7 @@
   "examples": [
    "Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within its radius"
   ],
-  "name_zh_tw": "Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within its radius"
+  "name_zh_tw": "在怒海导体的范围内使用打击时，怒海导体还会触发布琳洛特电弧。"
  },
  "elemental damage if you've chilled an enemy recently": {
   "count": 1,
@@ -8527,7 +8527,7 @@
   "examples": [
    "10% increased Critical Damage Bonus for each Enemy you've Pinned in the past 8 seconds, up to 50%"
   ],
-  "name_zh_tw": "#% increased Critical Damage Bonus for each Enemy you've Pinned in the past # seconds, up to #%"
+  "name_zh_tw": "过去 # 秒内每有一个敌人被定身，暴击伤害加成提高 #%，最多提高 #%"
  },
  "gain immunity to an elemental ailment if you have more socketed support gems of one colour than any other:": {
   "count": 1,
@@ -11486,7 +11486,7 @@
   "examples": [
    "Enemies within 2 metres of your Shades are Haunted"
   ],
-  "name_zh_tw": "你的幽影 # 米范围内的敌人处于鬼语状态"
+  "name_zh_tw": "你的幽影 # 米范围内的敌人处于怨灵缠身状态"
  },
  "cannot inflict non-necrotic poison on targets already inflicted with non-necrotic poison": {
   "count": 1,
@@ -16095,7 +16095,7 @@
   "examples": [
    "Enemies in your Presence are Slowed by 20%"
   ],
-  "name_zh_tw": "在场的敌人被减速 # %"
+  "name_zh_tw": "在场的敌人被减速 #%"
  },
  "minions physical damage": {
   "count": 1,
@@ -16887,7 +16887,7 @@
   "examples": [
    "2% increased Rage effect per Buried Blade in your Presence"
   ],
-  "name_zh_tw": "你的存在範圍每內有一把埋藏之刃，即增加#%盛怒效果"
+  "name_zh_tw": "在场每有一把埋藏之刃，怒火效果提高 #%"
  },
  "skills which throw traps have cooldown use": {
   "count": 1,
@@ -16942,7 +16942,7 @@
   "examples": [
    "35% increased Damage while at least 5 Buried Blades are in your Presence"
   ],
-  "name_zh_tw": "若你的存在範圍內至少有#把埋藏之刃，增加#%傷害"
+  "name_zh_tw": "在场至少有 # 把埋藏之刃时，伤害提高 #%"
  },
  "armour and evasion rating per summoned totem in your presence": {
   "count": 1,
