@@ -894,9 +894,17 @@
         "bases": 500,
         "uniques": 250,
         "modifiers": 8000,
+        "mod_groups": {
+          "normal": 7400,
+          "desecrated": 750,
+          "corrupted": 510,
+          "essence": 1600,
+          "perfect_essence": 470,
+          "socketable": 4800
+        },
         "zh_ratio": 0.9
       },
-      "notes": "One class page per item class (e.g. /us/Bows). Pages with role 'items' list every base (card: a.whiteitem name, .property lines, .requirements, .implicitMod) and every unique (span.uniqueName, span.uniqueTypeLine, .requirements, .implicitMod, .explicitMod) in tab panes whose ids are language-specific; the tab link text ends with '/N', the item count. Pages with role 'mods' embed `new ModsView({...})`: groups of modifiers (normal, desecrated, corrupted, essence, socketable, ...) with Name, Level (required item level), ModGenerationTypeID (gen: 1 Prefix, 2 Suffix), ModFamilyList, str (HTML text) and mod_no tag badges. The English and Chinese objects list the same modifiers in the same order. Armour modifiers are split by attribute type (Body_Armours_str_dex ...); those pages also list the bases that use them. Weights are not in the game files and are not stored. Jewel modifiers live on each jewel base's own page (Ruby, Time-Lost_Ruby ...), which is a 'mods' page whose slug is the base; Timeless Jewel has none.",
+      "notes": "One class page per item class (e.g. /us/Bows). Pages with role 'items' list every base (card: a.whiteitem name, .property lines, .requirements, .implicitMod) and every unique (span.uniqueName, span.uniqueTypeLine, .requirements, .implicitMod, .explicitMod) in tab panes whose ids are language-specific; the tab link text ends with '/N', the item count. Pages with role 'mods' embed `new ModsView({...})`: groups of modifiers (normal, desecrated, corrupted, essence, socketable, ...) with Name, Level (required item level), ModGenerationTypeID (gen: 1 Prefix, 2 Suffix), ModFamilyList, str (HTML text) and mod_no tag badges. The English and Chinese objects list the same modifiers in the same order. Armour modifiers are split by attribute type (Body_Armours_str_dex ...); those pages also list the bases that use them. Since PoE2 1.0.1 the socketable list is split into Rune, UniqueRune, SoulCore, Idol, AbyssalEye and CongealedMist, whose rows still have type socketable. Weights are not in the game files and are not stored. Jewel modifiers live on each jewel base's own page (Ruby, Time-Lost_Ruby ...), which is a 'mods' page whose slug is the base; Timeless Jewel has none.",
       "probe_sample": {
         "slug": "Bows",
         "expect_min": {

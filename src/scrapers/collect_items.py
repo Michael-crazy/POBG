@@ -48,6 +48,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 PAGE_CACHE_DIR = BASE_DIR / "output" / "cache" / "items"
 LANGS = ("en", "zh-tw")
 SOURCE = "item_pages"
+SOCKETABLE = "socketable"               # group of rune, soul core, idol ... effects; also the type of its rows
 EFFECT_SELECTOR = ".utilityMod, .enchantMod"   # what a charm grants when used; a jewel's fixed line
 TITLE_SEPARATOR = " - "            # "Jewels - PoE2DB, Path of Exile Wiki"
 TAB_COUNT_RE = re.compile(r"/\s*(\d+)\s*$")
@@ -191,9 +192,14 @@ def _mod_object(html: str, spec: Spec) -> dict | None:
 
 
 def _mod_groups(mod_object: dict, spec: Spec) -> dict[str, list[dict]]:
+    """The catalog's groups. Since 1.0.1 the socketable effects are split by kind (Rune, SoulCore, Idol, ...),
+    so that group is every list whose rows call themselves socketable, whatever the list's name is."""
     groups: dict[str, list[dict]] = {}
     for group in spec.source(SOURCE)["mod_groups"]:
         rows = mod_object.get(group) or []
+        if group == SOCKETABLE:
+            rows = [row for value in mod_object.values() if isinstance(value, list)
+                    for row in value if isinstance(row, dict) and row.get("type") == SOCKETABLE]
         groups[group] = [_mod_row(row, group) for row in rows if isinstance(row, dict)]
     return groups
 
@@ -450,6 +456,12 @@ def validate(records: dict, summary: dict, spec: Spec, partial: bool = False) ->
     for key in ("bases", "uniques", "modifiers"):
         if not partial and summary[key] < minimum[key]:
             raise ItemCollectionError(f"only {summary[key]} {key} parsed, below expect_min={minimum[key]}")
+    if not partial:                       # a group poe2db renames would otherwise vanish without a word
+        counts = Counter(m["group"] for m in records["modifiers"])
+        for group, least in (minimum.get("mod_groups") or {}).items():
+            if counts[group] < least:
+                raise ItemCollectionError(f"only {counts[group]} {group} modifiers parsed, below expect_min={least}; "
+                                          "poe2db may have renamed the group")
     with_text = sum(1 for m in records["modifiers"] if m["text"])
     if with_text < MIN_MOD_TEXT_RATIO * len(records["modifiers"]):
         raise ItemCollectionError(f"only {with_text} of {len(records['modifiers'])} modifiers have text")

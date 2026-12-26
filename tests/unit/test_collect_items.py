@@ -1,12 +1,15 @@
 """Gear bases, uniques and modifiers from item class pages (src/scrapers/collect_items.py)."""
 
+import copy
 import json
 
 import pytest
 
+from src.catalog.spec import Spec
 from src.scrapers import collect_items as ci
 from src.scrapers.common import read_jsonl
 from tests.item_support import (
+    mod_object,
     ARMOUR_BASES,
     ARMOUR_MODS,
     BOW_BASES,
@@ -303,3 +306,20 @@ def test_item_cards_split_lines_inside_one_modifier_node():
 def test_a_line_break_in_the_page_source_is_not_a_new_stat():
     soup = ci.make_soup('<span class="explicitMod">+10 to\nStrength<br>+5 to\n Dexterity</span>')
     assert ci.stat_lines(soup) == ["+10 to Strength", "+5 to Dexterity"]
+
+
+def test_socketable_effects_split_by_kind_are_one_group(spec):
+    old = mod_object("en", [], ("Bows", "弓"), SOCKETABLES)
+    rows = old.pop("socketable")
+    split = {**old, "Rune": rows, "SoulCore": [{**rows[0], "Name": '<a href="Soul_Core_of_X">Soul Core of X</a>'}],
+             "Idol": [], "bonded": [{**rows[0], "type": "bonded"}]}
+    assert [m["source_slug"] for m in ci._mod_groups(split, spec)["socketable"]] == ["Lesser_Desert_Rune", "Soul_Core_of_X"]
+
+
+def test_validate_stops_when_a_modifier_group_vanishes(spec):
+    records = {"modifiers": [{"group": "normal", "text": "x"}] * 3, "bases": [], "uniques": []}
+    raw = copy.deepcopy(spec.raw)
+    raw["sources"]["item_pages"]["expect_min"] = {"bases": 0, "uniques": 0, "modifiers": 1, "zh_ratio": 0,
+                                                  "mod_groups": {"normal": 3, "socketable": 1}}
+    with pytest.raises(ci.ItemCollectionError, match="only 0 socketable modifiers parsed.*renamed the group"):
+        ci.validate(records, {"bases": 0, "uniques": 0, "modifiers": 3}, Spec(raw))

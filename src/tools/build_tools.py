@@ -121,7 +121,7 @@ OFFHAND_WEAPONS = ("One Hand Maces", "One Hand Axes", "One Hand Swords", "Claws"
 ONE_HANDED = (*OFFHAND_WEAPONS, "Spears", "Wands", "Sceptres")
 TWO_HANDED = ("Bows", "Crossbows", "Quarterstaves", "Staves", "Two Hand Maces", "Two Hand Axes", "Two Hand Swords",
               "Talismans", "Traps")
-OFFHAND_ONLY = ("Shields", "Bucklers", "Foci", "Sceptres")
+OFFHAND_ONLY = ("Shields", "Tower Shields", "Targes", "Crest Shields", "Bucklers", "Foci", "Sceptres")   # Shields: before 1.0
 NO_WEAPON_OFFHAND = ("Wands", "Sceptres")     # main hands that take no weapon in the off-hand
 SLOT_CLASSES = {   # PoB slot -> item classes that go there
     "Weapon 1": (*ONE_HANDED, *TWO_HANDED),
