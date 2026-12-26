@@ -122,18 +122,44 @@
   ],
   "name_zh_tw": "攻击速度提高 #%"
  },
+ "fire damage": {
+  "count": 62,
+  "parent": "fire damage",
+  "kinds": {
+   "increased": 62
+  },
+  "examples": [
+   "13% increased Fire Damage",
+   "12% increased Fire Damage",
+   "6% increased Fire Damage"
+  ],
+  "name_zh_tw": "火焰伤害提高 #%"
+ },
  "lightning damage": {
-  "count": 59,
+  "count": 62,
   "parent": "lightning damage",
   "kinds": {
-   "increased": 59
+   "increased": 62
   },
   "examples": [
    "15% increased Lightning Damage",
    "12% increased Lightning Damage",
-   "10% increased Lightning Damage"
+   "8% increased Lightning Damage"
   ],
   "name_zh_tw": "闪电伤害提高 #%"
+ },
+ "elemental damage": {
+  "count": 57,
+  "parent": "elemental damage",
+  "kinds": {
+   "increased": 57
+  },
+  "examples": [
+   "8% increased Elemental Damage",
+   "10% increased Elemental Damage",
+   "20% increased Elemental Damage"
+  ],
+  "name_zh_tw": "元素伤害提高 #%"
  },
  "minions damage": {
   "count": 56,
@@ -161,32 +187,6 @@
    "30% increased Block chance"
   ],
   "name_zh_tw": "格挡几率 #%"
- },
- "fire damage": {
-  "count": 54,
-  "parent": "fire damage",
-  "kinds": {
-   "increased": 54
-  },
-  "examples": [
-   "13% increased Fire Damage",
-   "12% increased Fire Damage",
-   "6% increased Fire Damage"
-  ],
-  "name_zh_tw": "火焰伤害提高 #%"
- },
- "elemental damage": {
-  "count": 54,
-  "parent": "elemental damage",
-  "kinds": {
-   "increased": 54
-  },
-  "examples": [
-   "8% increased Elemental Damage",
-   "10% increased Elemental Damage",
-   "20% increased Elemental Damage"
-  ],
-  "name_zh_tw": "元素伤害提高 #%"
  },
  "gain deflection rating from evasion rating": {
   "count": 53,
@@ -226,7 +226,7 @@
    "4% increased Skill Effect Duration",
    "15% increased Skill Effect Duration"
   ],
-  "name_zh_tw": "技能效果持续时间提高 #%"
+  "name_zh_tw": "技能效果持续时间延长 #%"
  },
  "area of effect for attacks": {
   "count": 51,
@@ -350,6 +350,19 @@
   ],
   "name_zh_tw": "护甲和闪避值总降 #%"
  },
+ "cold damage": {
+  "count": 42,
+  "parent": "cold damage",
+  "kinds": {
+   "increased": 42
+  },
+  "examples": [
+   "12% increased Cold Damage",
+   "8% increased Cold Damage",
+   "30% increased Cold Damage"
+  ],
+  "name_zh_tw": "冰霜伤害提高 #%"
+ },
  "flammability magnitude": {
   "count": 41,
   "parent": "flammability magnitude",
@@ -375,19 +388,6 @@
    "+5% of Armour also applies to Elemental Damage"
   ],
   "name_zh_tw": "#% 的护甲同样作用于元素伤害"
- },
- "cold damage": {
-  "count": 39,
-  "parent": "cold damage",
-  "kinds": {
-   "increased": 39
-  },
-  "examples": [
-   "10% increased Cold Damage",
-   "12% increased Cold Damage",
-   "8% increased Cold Damage"
-  ],
-  "name_zh_tw": "冰霜伤害提高 #%"
  },
  "stun threshold": {
   "count": 37,
@@ -457,6 +457,19 @@
   ],
   "name_zh_tw": "生命再生率提高 #%"
  },
+ "cast speed": {
+  "count": 32,
+  "parent": "cast speed",
+  "kinds": {
+   "increased": 32
+  },
+  "examples": [
+   "3% increased Cast Speed",
+   "16% increased Cast Speed",
+   "10% increased Cast Speed"
+  ],
+  "name_zh_tw": "施法速度提高 #%"
+ },
  "minions maximum life": {
   "count": 31,
   "parent": "minions maximum life",
@@ -469,20 +482,6 @@
    "Minions have 12% increased maximum Life"
   ],
   "name_zh_tw": "召唤生物的生命上限提高 #%"
- },
- "cast speed": {
-  "count": 31,
-  "parent": "cast speed",
-  "kinds": {
-   "increased": 30,
-   "reduced": 1
-  },
-  "examples": [
-   "3% increased Cast Speed",
-   "16% increased Cast Speed",
-   "10% increased Cast Speed"
-  ],
-  "name_zh_tw": "施法速度提高 #%"
  },
  "movement speed": {
   "count": 30,
@@ -564,7 +563,7 @@
    "25% increased Mana Recovery from Flasks",
    "40% increased Mana Recovery from Flasks"
   ],
-  "name_zh_tw": "增加#%藥劑的魔力恢復"
+  "name_zh_tw": "药剂的魔力回复提高 #%"
  },
  "life recovery from flasks": {
   "count": 27,
@@ -716,7 +715,7 @@
    "10% reduced maximum Life",
    "1% increased maximum Life"
   ],
-  "name_zh_tw": "#最大生命"
+  "name_zh_tw": "# 生命上限"
  },
  "cooldown recovery rate": {
   "count": 22,
@@ -784,7 +783,20 @@
    "20% reduced Poison Duration",
    "10% increased Poison Duration"
   ],
-  "name_zh_tw": "增加#%中毒持續時間"
+  "name_zh_tw": "中毒持续时间延长 #%"
+ },
+ "ignite magnitude": {
+  "count": 19,
+  "parent": "ignite magnitude",
+  "kinds": {
+   "increased": 19
+  },
+  "examples": [
+   "6% increased Ignite Magnitude",
+   "8% increased Ignite Magnitude",
+   "12% increased Ignite Magnitude"
+  ],
+  "name_zh_tw": "点燃强度提高 #%"
  },
  "flask charges gained": {
   "count": 19,
@@ -797,7 +809,7 @@
    "8% increased Flask Charges gained",
    "15% increased Flask Charges gained"
   ],
-  "name_zh_tw": "增加#%藥劑充能獲取"
+  "name_zh_tw": "获得的药剂充能提高 #%"
  },
  "projectile speed": {
   "count": 19,
@@ -850,7 +862,7 @@
    "10% increased Bleeding Duration",
    "15% increased Bleeding Duration"
   ],
-  "name_zh_tw": "增加#%流血持續時間"
+  "name_zh_tw": "流血持续时间延长 #%"
  },
  "cold resistance penetration": {
   "count": 18,
@@ -876,7 +888,7 @@
    "Add 12% of maximum Energy Shield to your Stun Threshold",
    "Add 15% of maximum Energy Shield to your Stun Threshold"
   ],
-  "name_zh_tw": "增加等同於你#%最大能量護盾的暈眩門檻"
+  "name_zh_tw": "最大能量护盾的 #% 加入你的晕眩阈值"
  },
  "magnitude of shock you inflict": {
   "count": 18,
@@ -904,19 +916,6 @@
    "25% increased Critical Spell Damage Bonus"
   ],
   "name_zh_tw": "法术暴击伤害加成提高 #%"
- },
- "ignite magnitude": {
-  "count": 16,
-  "parent": "ignite magnitude",
-  "kinds": {
-   "increased": 16
-  },
-  "examples": [
-   "6% increased Ignite Magnitude",
-   "8% increased Ignite Magnitude",
-   "12% increased Ignite Magnitude"
-  ],
-  "name_zh_tw": "点燃强度提高 #%"
  },
  "magnitude of bleeding you inflict": {
   "count": 16,
@@ -1076,7 +1075,7 @@
    "15% increased Damage with Ambushing Skills",
    "20% increased Damage with Ambushing Skills"
   ],
-  "name_zh_tw": "增加#%伏擊技能的傷害"
+  "name_zh_tw": "伏击技能的伤害提高 #%"
  },
  "add of maximum energy shield to your ailment threshold": {
   "count": 14,
@@ -1089,7 +1088,7 @@
    "Add 15% of maximum Energy Shield to your Ailment Threshold",
    "Add 30% of maximum Energy Shield to your Ailment Threshold"
   ],
-  "name_zh_tw": "增加等同於你#%最大能量護盾的異常狀態門檻"
+  "name_zh_tw": "最大能量护盾的 #% 加入你的异常状态阈值"
  },
  "maximum mana": {
   "count": 14,
@@ -1322,7 +1321,7 @@
    "10% increased Flask Effect Duration",
    "20% increased Flask Effect Duration"
   ],
-  "name_zh_tw": "增加#%藥劑效果持續時間"
+  "name_zh_tw": "药剂效果的持续时间延长 #%"
  },
  "effect of curses on you": {
   "count": 12,
@@ -1453,6 +1452,19 @@
    "12% increased Damage while Shapeshifted"
   ],
   "name_zh_tw": "变形时伤害提高 #%"
+ },
+ "exposure effect": {
+  "count": 11,
+  "parent": "exposure effect",
+  "kinds": {
+   "increased": 11
+  },
+  "examples": [
+   "15% increased Exposure Effect",
+   "25% increased Exposure Effect",
+   "10% increased Exposure Effect"
+  ],
+  "name_zh_tw": "曝露效果提高 #%"
  },
  "amount of mana leeched": {
   "count": 11,
@@ -1594,7 +1606,7 @@
    "10% increased Archon Buff duration",
    "8% increased Archon Buff duration"
   ],
-  "name_zh_tw": "执政官增益状态持续时间提高 #%"
+  "name_zh_tw": "执政官增益状态持续时间延长 #%"
  },
  "damage is taken from mana before life": {
   "count": 10,
@@ -1858,19 +1870,6 @@
   ],
   "name_zh_tw": "触电积蓄提高 #%"
  },
- "exposure effect": {
-  "count": 9,
-  "parent": "exposure effect",
-  "kinds": {
-   "increased": 9
-  },
-  "examples": [
-   "15% increased Exposure Effect",
-   "10% increased Exposure Effect",
-   "20% increased Exposure Effect"
-  ],
-  "name_zh_tw": "曝露效果提高 #%"
- },
  "gain rage when hit by an enemy": {
   "count": 9,
   "parent": "gain rage",
@@ -1921,7 +1920,7 @@
    "20% increased Curse Duration",
    "25% reduced Curse Duration"
   ],
-  "name_zh_tw": "诅咒持续时间提高 #%"
+  "name_zh_tw": "诅咒持续时间延长 #%"
  },
  "cooldown recovery rate for throwing traps": {
   "count": 9,
@@ -2255,7 +2254,7 @@
    "25% increased Minion Duration",
    "8% increased Minion Duration"
   ],
-  "name_zh_tw": "召唤生物持续时间提高 #%"
+  "name_zh_tw": "召唤生物持续时间延长 #%"
  },
  "life and mana recovery from flasks": {
   "count": 7,
@@ -2410,6 +2409,17 @@
    "16% increased Damage with Bows"
   ],
   "name_zh_tw": "弓类伤害提高 #%"
+ },
+ "trap damage": {
+  "count": 7,
+  "parent": "trap damage",
+  "kinds": {
+   "increased": 7
+  },
+  "examples": [
+   "12% increased Trap Damage"
+  ],
+  "name_zh_tw": "陷阱伤害提高 #%"
  },
  "elemental damage while shapeshifted": {
   "count": 7,
@@ -2690,7 +2700,7 @@
    "+15% Surpassing chance to Pierce a target",
    "+30% Surpassing chance to Pierce a target"
   ],
-  "name_zh_tw": "#% Surpassing chance to Pierce a target"
+  "name_zh_tw": "穿透目标的溢出几率 #%"
  },
  "evasion rating while moving": {
   "count": 6,
@@ -2821,7 +2831,7 @@
    "10% increased Endurance Charge Duration",
    "30% increased Endurance Charge Duration"
   ],
-  "name_zh_tw": "耐力球持续时间提高 #%"
+  "name_zh_tw": "耐力球持续时间延长 #%"
  },
  "area of effect of curses": {
   "count": 6,
@@ -3111,7 +3121,7 @@
   "examples": [
    "12% increased damage with Shades"
   ],
-  "name_zh_tw": "增加#%幽影所造成的傷害"
+  "name_zh_tw": "使用幽影造成的伤害提高 #%"
  },
  "attributes": {
   "count": 5,
@@ -3561,7 +3571,7 @@
   "examples": [
    "10% increased Damage with Two Handed Melee Weapons"
   ],
-  "name_zh_tw": "增加#%雙手近戰武器傷害"
+  "name_zh_tw": "双手近战武器造成的伤害提高 #%"
  },
  "bow attacks have surpassing chance to fire an additional projectile": {
   "count": 5,
@@ -3988,7 +3998,7 @@
    "15% increased Endurance, Frenzy and Power Charge Duration",
    "10% increased Endurance, Frenzy and Power Charge Duration"
   ],
-  "name_zh_tw": "耐力球，狂怒球，以及暴击球的持续时间提高 #%"
+  "name_zh_tw": "耐力球，狂怒球，以及暴击球的持续时间延长 #%"
  },
  "armour break duration": {
   "count": 4,
@@ -4001,18 +4011,7 @@
    "100% increased Armour Break Duration",
    "25% increased Armour Break Duration"
   ],
-  "name_zh_tw": "护甲破损持续时间提高 #%"
- },
- "trap damage": {
-  "count": 4,
-  "parent": "trap damage",
-  "kinds": {
-   "increased": 4
-  },
-  "examples": [
-   "12% increased Trap Damage"
-  ],
-  "name_zh_tw": "陷阱伤害提高 #%"
+  "name_zh_tw": "护甲破损持续时间延长 #%"
  },
  "evasion rating while sprinting": {
   "count": 4,
@@ -4113,7 +4112,7 @@
    "Gain 4% of Damage as Extra Chaos Damage",
    "Gain 5% of Damage as Extra Chaos Damage"
   ],
-  "name_zh_tw": "获得相当于伤害 #% 的额外混沌伤害"
+  "name_zh_tw": "获得等同于#%伤害的额外混沌伤害"
  },
  "movement speed while in stealth": {
   "count": 4,
@@ -4557,7 +4556,7 @@
    "10% increased Charm Effect Duration",
    "40% increased Charm Effect Duration"
   ],
-  "name_zh_tw": "咒符效果的持续时间提高 #%"
+  "name_zh_tw": "咒符效果的持续时间延长 #%"
  },
  "fire damage if you've consumed an endurance charge in the past # seconds": {
   "count": 3,
@@ -5028,7 +5027,7 @@
    "12% increased Spell Damage if you've used a Mana Flask in the past 8 seconds",
    "30% increased Spell Damage if you've used a Mana Flask in the past 8 seconds"
   ],
-  "name_zh_tw": "若你在過去#秒內使用過魔力藥劑，增加#%法術傷害"
+  "name_zh_tw": "若你在过去 # 秒内使用了魔力药剂，法术伤害提高 #%"
  },
  "additional life loss from corrupted blood": {
   "count": 3,
@@ -5090,7 +5089,7 @@
    "40% increased Mana Regeneration rate while in Stealth",
    "20% increased Mana Regeneration rate while in Stealth"
   ],
-  "name_zh_tw": "潛行時增加#%魔力回復率"
+  "name_zh_tw": "潜行时魔力再生速度提高 #%"
  },
  "maximum block chance": {
   "count": 3,
@@ -5123,7 +5122,7 @@
    "gain": 3
   },
   "examples": [
-   "Gain 8% of Damage as Extra Fire Damage",
+   "Gain 10% of Damage as Extra Fire Damage",
    "Gain 5% of Damage as Extra Fire Damage"
   ],
   "name_zh_tw": "获得等同于#%伤害的额外火焰伤害"
@@ -5235,7 +5234,7 @@
    "Offering Skills have 30% reduced Duration",
    "Offering Skills have 20% increased Duration"
   ],
-  "name_zh_tw": "奉献技能的持续时间提高 #%"
+  "name_zh_tw": "奉献技能的持续时间延长 #%"
  },
  "charm charges used": {
   "count": 3,
@@ -5327,7 +5326,7 @@
    "10% reduced Movement Speed Penalty while Blocking",
    "5% reduced Movement Speed Penalty while Blocking"
   ],
-  "name_zh_tw": "#% reduced Movement Speed Penalty while Blocking"
+  "name_zh_tw": "格挡时移动速度惩罚降低 #%"
  },
  "spell damage while you have arcane surge": {
   "count": 3,
@@ -5484,7 +5483,7 @@
    "Opening Blows have 45% increased Critical Damage Bonus",
    "Opening Blows have 30% increased Critical Damage Bonus"
   ],
-  "name_zh_tw": "起手重击的暴击伤害加成提高 #%"
+  "name_zh_tw": "起手打击的暴击伤害加成提高 #%"
  },
  "damage against dazed enemies": {
   "count": 3,
@@ -5558,6 +5557,18 @@
   ],
   "name_zh_tw": "死亡凋零强度提高 #%"
  },
+ "trap detonation time": {
+  "count": 3,
+  "parent": "trap detonation time",
+  "kinds": {
+   "reduced": 3
+  },
+  "examples": [
+   "15% reduced Trap Detonation Time",
+   "10% reduced Trap Detonation Time"
+  ],
+  "name_zh_tw": "陷阱引爆时间降低 #%"
+ },
  "opening blows damage": {
   "count": 3,
   "parent": "opening blows damage",
@@ -5568,7 +5579,7 @@
    "Opening Blows deal 24% increased Damage",
    "Opening Blows deal 60% increased Damage"
   ],
-  "name_zh_tw": "起手重击造成的伤害提高 #%"
+  "name_zh_tw": "起手打击造成的伤害提高 #%"
  },
  "maximum rage while shapeshifted": {
   "count": 3,
@@ -5580,7 +5591,7 @@
    "+12 to maximum Rage while Shapeshifted",
    "+3 to maximum Rage while Shapeshifted"
   ],
-  "name_zh_tw": "变形时，怒火上限 #%"
+  "name_zh_tw": "变形时，怒火上限 #"
  },
  "minions attack speed": {
   "count": 3,
@@ -5787,7 +5798,7 @@
    "15% increased Duration of Ignite, Shock and Chill on Enemies",
    "10% increased Duration of Ignite, Shock and Chill on Enemies"
   ],
-  "name_zh_tw": "敌人受到的点燃、感电和冰缓持续时间提高 #%"
+  "name_zh_tw": "敌人受到的点燃、感电和冰缓持续时间延长 #%"
  },
  "meta skills reservation efficiency": {
   "count": 3,
@@ -5836,7 +5847,7 @@
    "Skills which require Glory generate 3 Glory every 2 seconds",
    "Skills which require Glory generate 1 Glory every 2 seconds"
   ],
-  "name_zh_tw": "消耗榮耀的技能每#秒回復#榮耀"
+  "name_zh_tw": "需要荣耀的技能每 # 秒再生 # 点荣耀"
  },
  "ballista critical damage bonus": {
   "count": 3,
@@ -5962,7 +5973,7 @@
    "Martial Weapons have 30% reduced Attribute Requirements",
    "Martial Weapons have 20% reduced Attribute Requirements"
   ],
-  "name_zh_tw": "減少#%武器的能力值需求"
+  "name_zh_tw": "战斗武器的属性需求降低 #%"
  },
  "critical damage bonus with quarterstaves": {
   "count": 2,
@@ -6211,6 +6222,18 @@
   ],
   "name_zh_tw": "若你在过去 # 秒内使用了药剂，攻击速度提高 #%"
  },
+ "echoed spells area of effect": {
+  "count": 2,
+  "parent": "echoed spells area of effect",
+  "kinds": {
+   "increased": 2
+  },
+  "examples": [
+   "Echoed Spells have 25% increased Area of Effect",
+   "Echoed Spells have 8% increased Area of Effect"
+  ],
+  "name_zh_tw": "回响的法术效果区域提高 #%"
+ },
  "damage from hits is taken from your damageable companion's life before you": {
   "count": 2,
   "parent": "damage",
@@ -6254,7 +6277,7 @@
   "examples": [
    "When you Consume a Charge, Trigger Elemental Surge to gain 1 Fire Surge"
   ],
-  "name_zh_tw": "當你消耗能量球時，觸發元素波動以獲得#火焰波動"
+  "name_zh_tw": "消耗能量球时，触发元素涌动以获得 # 点火焰增强"
  },
  "when you consume a charge, trigger elemental surge to gain cold surge": {
   "count": 2,
@@ -6265,7 +6288,7 @@
   "examples": [
    "When you Consume a Charge, Trigger Elemental Surge to gain 1 Cold Surge"
   ],
-  "name_zh_tw": "當你消耗能量球時，觸發元素波動以獲得#冰冷波動"
+  "name_zh_tw": "消耗能量球时，触发元素涌动以获得 # 点冰霜增强"
  },
  "when you consume a charge, trigger elemental surge to gain lightning surge": {
   "count": 2,
@@ -6370,6 +6393,17 @@
    "15% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds"
   ],
   "name_zh_tw": null
+ },
+ "traps triggered by breaking stealth grant bonuses to the skills they trigger based on order triggered:": {
+  "count": 2,
+  "parent": "traps triggered by breaking stealth grant bonuses to the skills they trigger based on order triggered:",
+  "kinds": {
+   "text": 2
+  },
+  "examples": [
+   "Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered:"
+  ],
+  "name_zh_tw": "因打破潜行状态而触发的陷阱会根据触发顺序为其触发的技能提供加成："
  },
  "start of energy shield recharge when not on full life": {
   "count": 2,
@@ -6637,7 +6671,7 @@
   "examples": [
    "Mark Skills have 25% increased Skill Effect Duration"
   ],
-  "name_zh_tw": "印记技能的技能效果持续时间提高 #%"
+  "name_zh_tw": "印记技能的技能效果持续时间延长 #%"
  },
  "mana regeneration rate while not on low mana": {
   "count": 2,
@@ -6648,7 +6682,18 @@
   "examples": [
    "16% increased Mana Regeneration Rate while not on Low Mana"
   ],
-  "name_zh_tw": "未低魔时魔力回复速度提高 #%"
+  "name_zh_tw": "未低魔时魔力再生速度提高 #%"
+ },
+ "movement speed penalty from using fire skills while moving": {
+  "count": 2,
+  "parent": "movement speed penalty",
+  "kinds": {
+   "reduced": 2
+  },
+  "examples": [
+   "5% reduced Movement Speed Penalty from using Fire Skills while moving"
+  ],
+  "name_zh_tw": "移动时使用火焰技能的移动速度惩罚降低 #%"
  },
  "mana recovery rate": {
   "count": 2,
@@ -6708,7 +6753,7 @@
    "20% increased Critical Damage Bonus if you haven't dealt a Critical Hit Recently",
    "40% increased Critical Damage Bonus if you haven't dealt a Critical Hit Recently"
   ],
-  "name_zh_tw": "若你近期未造成暴擊，增加#%暴擊傷害加成"
+  "name_zh_tw": "若你近期未造成暴击，暴击伤害加成提高 #%"
  },
  "stun buildup if you have shapeshifted to an animal form recently": {
   "count": 2,
@@ -6744,7 +6789,7 @@
    "10% increased duration of Ailments on Beasts",
    "50% increased duration of Ailments on Beasts"
   ],
-  "name_zh_tw": "你对野兽造成的异常状态持续时间提高 #%"
+  "name_zh_tw": "你对野兽造成的异常状态持续时间延长 #%"
  },
  "invocation spells critical damage bonus": {
   "count": 2,
@@ -6825,7 +6870,18 @@
    "15% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an Aftershock",
    "10% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an Aftershock"
   ],
-  "name_zh_tw": "由你自身使用的變形重擊技能有#%滿溢機率造成餘震"
+  "name_zh_tw": "你亲自使用的变形猛击技能有 #% 的溢出几率造成一次余震"
+ },
+ "mana cost efficiency while on low mana": {
+  "count": 2,
+  "parent": "mana cost efficiency",
+  "kinds": {
+   "increased": 2
+  },
+  "examples": [
+   "25% increased Mana Cost Efficiency while on Low Mana"
+  ],
+  "name_zh_tw": "在低魔时，魔力消耗效能提高 #%"
  },
  "evasion rating while you have energy shield": {
   "count": 2,
@@ -6979,17 +7035,6 @@
   ],
   "name_zh_tw": "弓类的暴击伤害加成提高 #%"
  },
- "traps triggered by breaking stealth grant bonuses to the skills they trigger based on order triggered:": {
-  "count": 2,
-  "parent": "traps triggered by breaking stealth grant bonuses to the skills they trigger based on order triggered:",
-  "kinds": {
-   "text": 2
-  },
-  "examples": [
-   "Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered:"
-  ],
-  "name_zh_tw": "由脫離潛行所觸發的的陷阱會根據其觸發的順序使其觸發的技能獲得加成："
- },
  "damage taken bypasses energy shield": {
   "count": 2,
   "parent": "damage taken bypasses energy shield",
@@ -7072,7 +7117,7 @@
    "Shapeshift Skills have 15% increased Skill Effect Duration",
    "Shapeshift Skills have 30% increased Skill Effect Duration"
   ],
-  "name_zh_tw": "变形技能的技能效果持续时间提高 #%"
+  "name_zh_tw": "变形技能的技能效果持续时间延长 #%"
  },
  "damage while affected by a herald": {
   "count": 2,
@@ -7177,6 +7222,17 @@
    "Life Leech effects are not removed when Unreserved Life is Filled"
   ],
   "name_zh_tw": "未保留的生命全满时不移除生命偷取效果"
+ },
+ "movement speed penalty from using cold skills while moving": {
+  "count": 2,
+  "parent": "movement speed penalty",
+  "kinds": {
+   "reduced": 2
+  },
+  "examples": [
+   "5% reduced Movement Speed Penalty from using Cold Skills while moving"
+  ],
+  "name_zh_tw": "移动时使用冰霜技能的移动速度惩罚降低 #%"
  },
  "block recovery": {
   "count": 2,
@@ -7327,7 +7383,7 @@
    "20% increased Hazard Duration",
    "30% increased Hazard Duration"
   ],
-  "name_zh_tw": "危害持续时间提高 #%"
+  "name_zh_tw": "危害持续时间延长 #%"
  },
  "gain lightning damage as extra cold damage": {
   "count": 2,
@@ -7419,7 +7475,7 @@
   "examples": [
    "20% increased Hinder Duration"
   ],
-  "name_zh_tw": "缓速持续时间提高 #%"
+  "name_zh_tw": "缓速持续时间延长 #%"
  },
  "area of effect for skills used by totems": {
   "count": 2,
@@ -7592,7 +7648,7 @@
   "examples": [
    "Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes"
   ],
-  "name_zh_tw": "擊中造成的冰冷傷害也會貢獻至易燃和點燃幅度"
+  "name_zh_tw": "击中造成的冰霜伤害也会作用于易燃和点燃强度"
  },
  "hits from your sand disks inflict wind blade": {
   "count": 1,
@@ -7603,7 +7659,7 @@
   "examples": [
    "Hits from your Sand Disks inflict 1 Wind Blade"
   ],
-  "name_zh_tw": "你沙盤的擊中會施加#疾風刀刃"
+  "name_zh_tw": "你的沙盘击中时会施加 # 层疾风刃"
  },
  "evasion rating also grants elemental damage reduction": {
   "count": 1,
@@ -7691,7 +7747,7 @@
   "examples": [
    "Gain 8% of Damage as Extra Damage of a random Element while Shapeshifted"
   ],
-  "name_zh_tw": "变形时，获得 #% 的伤害作为额外随机元素伤害"
+  "name_zh_tw": "变形时，获得等同于#%伤害的额外随机元素伤害"
  },
  "select a skill learned from your time with a warband": {
   "count": 1,
@@ -7702,7 +7758,7 @@
   "examples": [
    "Select a Skill learned from your time with a Warband"
   ],
-  "name_zh_tw": "選擇一項你過往自軍團習得的技能"
+  "name_zh_tw": "选择一个你在战团期间习得的技能"
  },
  "enables a set of passives associated with the selected skill": {
   "count": 1,
@@ -7713,7 +7769,7 @@
   "examples": [
    "Enables a set of passives associated with the selected Skill"
   ],
-  "name_zh_tw": "會啟用和該選擇技能關聯的一系列天賦"
+  "name_zh_tw": "启用一组与所选技能相关的天赋"
  },
  "enemies you kill on blood ground have a chance to explode, dealing a tenth of their maximum life as physical damage": {
   "count": 1,
@@ -7757,7 +7813,7 @@
   "examples": [
    "Unlocks: Soul Contracts"
   ],
-  "name_zh_tw": "解鎖：靈魂契約"
+  "name_zh_tw": "解锁：灵魂契约"
  },
  "unique bosses drop prospero's coins when slain": {
   "count": 1,
@@ -7768,7 +7824,7 @@
   "examples": [
    "Unique Bosses drop Prospero's Coins when slain"
   ],
-  "name_zh_tw": "傳奇頭目會於被擊殺時掉落普洛斯彼羅之幣"
+  "name_zh_tw": "传奇首领被击败时掉落普洛斯彼罗的硬币"
  },
  "you can equip up to prospero's coins": {
   "count": 1,
@@ -7779,7 +7835,7 @@
   "examples": [
    "You can equip up to 2 Prospero's Coins"
   ],
-  "name_zh_tw": "你可以裝備至多#枚普洛斯彼羅之幣"
+  "name_zh_tw": "你最多可装备 # 枚普洛斯彼罗的硬币"
  },
  "recover maximum life and mana when you use a warcry": {
   "count": 1,
@@ -7878,7 +7934,7 @@
   "examples": [
    "10% chance to Aggravate Bleeding on targets you Hit with Attacks"
   ],
-  "name_zh_tw": "你的攻擊擊中時，有#%機率加劇目標身上的流血"
+  "name_zh_tw": "攻击击中有 #% 的几率使目标身上的流血效果变为恶性"
  },
  "life leech recovers based on your fire damage as well as physical damage": {
   "count": 1,
@@ -7889,7 +7945,7 @@
   "examples": [
    "Life Leech recovers based on your Fire damage as well as Physical damage"
   ],
-  "name_zh_tw": "偷取恢復量會基於你的火焰和物理傷害"
+  "name_zh_tw": "生命偷取回复量由你的火焰伤害和物理伤害决定"
  },
  "grants skill: hollow form": {
   "count": 1,
@@ -7977,7 +8033,7 @@
   "examples": [
    "Brinerot Arc Chains an additional time"
   ],
-  "name_zh_tw": "布琳洛特電弧會額外連鎖一次"
+  "name_zh_tw": null
  },
  "conduit of the stormy seas creates two conduits": {
   "count": 1,
@@ -8395,7 +8451,7 @@
   "examples": [
    "Enemies Pinned by you cannot deal Critical Hits"
   ],
-  "name_zh_tw": "被你釘身的敵人無法造成暴擊"
+  "name_zh_tw": "被定身的敌人无法造成暴击"
  },
  "maximum fire resistance if you have at least # red support gems socketed": {
   "count": 1,
@@ -8538,7 +8594,7 @@
   "examples": [
    "Gain immunity to an Elemental Ailment if you have more socketed Support Gems of one colour than any other:"
   ],
-  "name_zh_tw": "若你鑲嵌的輔助寶石其中之一的顏色大於剩餘兩者，免疫對應的元素傷害："
+  "name_zh_tw": "若你镶嵌的辅助宝石中某种颜色数量多于其他颜色，则获得对应元素异常状态免疫："
  },
  "red: ignite": {
   "count": 1,
@@ -8549,7 +8605,7 @@
   "examples": [
    "Red: Ignite"
   ],
-  "name_zh_tw": "紅色：點燃"
+  "name_zh_tw": "红色：点燃"
  },
  "green: shock": {
   "count": 1,
@@ -8560,7 +8616,7 @@
   "examples": [
    "Green: Shock"
   ],
-  "name_zh_tw": "綠色： 感電"
+  "name_zh_tw": "绿色：感电"
  },
  "blue: chill": {
   "count": 1,
@@ -8571,7 +8627,7 @@
   "examples": [
    "Blue: Chill"
   ],
-  "name_zh_tw": "藍色： 冰緩"
+  "name_zh_tw": "蓝色：冰缓"
  },
  "walk the paths not taken": {
   "count": 1,
@@ -8681,7 +8737,7 @@
   "examples": [
    "Minions gain 20% increased Movement Speed if they have dealt a Critical Hit Recently"
   ],
-  "name_zh_tw": "若召喚物近期造成暴擊，其增加#%移動速度"
+  "name_zh_tw": "若召唤生物近期内造成暴击，其移动速度提高 #%"
  },
  "accuracy rating if you've used a life flask in the past # seconds": {
   "count": 1,
@@ -8846,7 +8902,7 @@
   "examples": [
    "15% increased Stun Threshold if you've been Stunned Recently"
   ],
-  "name_zh_tw": "若你近期內曾被暈眩，增加#%暈眩門檻"
+  "name_zh_tw": "若你近期被晕眩，晕眩阈值提高 #%"
  },
  "sorcery ward's barrier can also take physical and chaos damage from hits": {
   "count": 1,
@@ -8902,17 +8958,6 @@
    "Gain 25% of Physical Damage as Extra Lightning Damage against Electrocuted Enemies"
   ],
   "name_zh_tw": "攻击触电敌人会获得等同于#%物理伤害的额外闪电伤害"
- },
- "echoed spells area of effect": {
-  "count": 1,
-  "parent": "echoed spells area of effect",
-  "kinds": {
-   "increased": 1
-  },
-  "examples": [
-   "Echoed Spells have 25% increased Area of Effect"
-  ],
-  "name_zh_tw": "回响的法术效果区域提高 #%"
  },
  "every rage also grants stun threshold": {
   "count": 1,
@@ -9088,7 +9133,7 @@
   "examples": [
    "Hits with Empowered Attacks Impale"
   ],
-  "name_zh_tw": "賦能攻擊的擊中會穿刺"
+  "name_zh_tw": null
  },
  "ambushing hits inflict corrupted blood equal to of damage": {
   "count": 1,
@@ -9387,6 +9432,39 @@
   ],
   "name_zh_tw": null
  },
+ "first trap: chance for damage with hits to be lucky": {
+  "count": 1,
+  "parent": "first trap: chance",
+  "kinds": {
+   "text": 1
+  },
+  "examples": [
+   "First Trap: 11% chance for Damage with Hits to be Lucky"
+  ],
+  "name_zh_tw": "第一个陷阱：击中伤害有 #% 的几率为幸运"
+ },
+ "second trap: chance for damage with hits to be lucky": {
+  "count": 1,
+  "parent": "second trap: chance",
+  "kinds": {
+   "text": 1
+  },
+  "examples": [
+   "Second Trap: 33% chance for Damage with Hits to be Lucky"
+  ],
+  "name_zh_tw": "第二个陷阱：击中伤害有 #% 的几率为幸运"
+ },
+ "third trap: chance for damage with hits to be lucky": {
+  "count": 1,
+  "parent": "third trap: chance",
+  "kinds": {
+   "text": 1
+  },
+  "examples": [
+   "Third Trap: 66% chance for Damage with Hits to be Lucky"
+  ],
+  "name_zh_tw": "第三个陷阱：击中伤害有 #% 的几率为幸运"
+ },
  "damage taken from deflected hits recouped as life": {
   "count": 1,
   "parent": "damage taken",
@@ -9572,7 +9650,7 @@
   "examples": [
    "-1 second to Energy Shield Recharge Delay when you enter Stealth"
   ],
-  "name_zh_tw": "進入潛行時#秒能量護盾充能延遲"
+  "name_zh_tw": "进入潜行状态后，# 秒能量护盾充能延迟"
  },
  "damage with shield skills per #% chance to block attack damage": {
   "count": 1,
@@ -9693,7 +9771,7 @@
   "examples": [
    "Repeatable Spells have 20% chance to Repeat an additional time"
   ],
-  "name_zh_tw": "可重複的法術有#%機率重複"
+  "name_zh_tw": "可重复的法术有 #% 的几率重复"
  },
  "gain stun threshold equal to the lowest of evasion and armour on your helmet": {
   "count": 1,
@@ -9737,7 +9815,7 @@
   "examples": [
    "Invocation Skills instead Trigger Spells every 2 seconds"
   ],
-  "name_zh_tw": "祈求技能改为每 # 秒触发法术"
+  "name_zh_tw": "咒祈技能改为每 # 秒触发法术"
  },
  "invocation skills cannot gain energy while triggering spells": {
   "count": 1,
@@ -9803,7 +9881,7 @@
   "examples": [
    "Arrows gain Critical Damage Bonus as they travel farther, up to"
   ],
-  "name_zh_tw": "箭矢在移動時會逐漸獲得暴擊傷害加成，"
+  "name_zh_tw": "箭矢飞行距离越远，获得的暴击伤害加成越高，"
  },
  "critical damage bonus after # metres": {
   "count": 1,
@@ -9814,7 +9892,7 @@
   "examples": [
    "50% increased Critical Damage Bonus after 7 metres"
   ],
-  "name_zh_tw": "會於移動#公尺後達到上限，增加#%暴擊傷害加成"
+  "name_zh_tw": "飞行 # 米后最多提高 #% 暴击伤害加成"
  },
  "shocking hits have a chance to also shock enemies in a metre radius": {
   "count": 1,
@@ -9902,7 +9980,7 @@
   "examples": [
    "Can Allocate Passive Skills from the Sorceress's starting point"
   ],
-  "name_zh_tw": "Can Allocate Passive Skills from the Sorceress's starting point"
+  "name_zh_tw": "可以从魔巫的起点配置天赋技能"
  },
  "gain reaper's touch per power of slain rare or unique enemies": {
   "count": 1,
@@ -10102,6 +10180,17 @@
   ],
   "name_zh_tw": "在感电地面上时获得等同于#%伤害的额外闪电伤害"
  },
+ "movement speed penalty from using lightning skills while moving": {
+  "count": 1,
+  "parent": "movement speed penalty",
+  "kinds": {
+   "reduced": 1
+  },
+  "examples": [
+   "5% reduced Movement Speed Penalty from using Lightning Skills while moving"
+  ],
+  "name_zh_tw": "移动时使用闪电技能的移动速度惩罚降低 #%"
+ },
  "skills have a chance to not consume glory": {
   "count": 1,
   "parent": "skills have a chance to not consume glory",
@@ -10201,17 +10290,6 @@
   ],
   "name_zh_tw": "被点燃时施法速度提高 #%"
  },
- "movement speed penalty from using fire skills while moving": {
-  "count": 1,
-  "parent": "movement speed penalty",
-  "kinds": {
-   "reduced": 1
-  },
-  "examples": [
-   "5% reduced Movement Speed Penalty from using Fire Skills while moving"
-  ],
-  "name_zh_tw": "移动时使用火焰技能的移动速度惩罚降低 #%"
- },
  "damaging ailments cannot be inflicted on you while you already have one": {
   "count": 1,
   "parent": "damaging ailments cannot be inflicted on you",
@@ -10265,7 +10343,7 @@
   "examples": [
    "Hits taken while Sprinting only cause 35% Heavy Stun buildup"
   ],
-  "name_zh_tw": "於衝刺期間承受的擊中僅會造成 #% 沉重暈眩累積"
+  "name_zh_tw": "冲刺时受到的击中只会造成 #% 的重度晕眩积蓄值"
  },
  "movement speed bonus from sprinting is halved": {
   "count": 1,
@@ -10276,7 +10354,7 @@
   "examples": [
    "Movement Speed bonus from Sprinting is halved"
   ],
-  "name_zh_tw": "來自衝刺的移動速度加成減半"
+  "name_zh_tw": "冲刺提供的移动速度加成减半"
  },
  "when you create a shade consume all your power charges to create an additional shade per power charge consumed": {
   "count": 1,
@@ -10331,7 +10409,7 @@
   "examples": [
    "You have no Spirit"
   ],
-  "name_zh_tw": "You have no Spirit"
+  "name_zh_tw": "你不具有精魂"
  },
  "base maximum nightguard is": {
   "count": 1,
@@ -10342,7 +10420,7 @@
   "examples": [
    "Base Maximum Nightguard is 100"
   ],
-  "name_zh_tw": "Base Maximum Nightguard is #"
+  "name_zh_tw": "基础夜卫上限为 #"
  },
  "maximum nightguard per level": {
   "count": 1,
@@ -10353,7 +10431,7 @@
   "examples": [
    "+10 to Maximum Nightguard per Level"
   ],
-  "name_zh_tw": "# to Maximum Nightguard per Level"
+  "name_zh_tw": "每级使夜卫上限 #"
  },
  "if you would lose energy shield or life from taking damage, reserve that much nightguard instead if able": {
   "count": 1,
@@ -10364,7 +10442,7 @@
   "examples": [
    "If you would lose Energy Shield or Life from taking Damage, Reserve that much Nightguard instead if able"
   ],
-  "name_zh_tw": "If you would lose Energy Shield or Life from taking Damage, Reserve that much Nightguard instead if able"
+  "name_zh_tw": "若你会因受到伤害而损失能量护盾或生命，如果可能，则改为保留等量的夜卫"
  },
  "nightguard reservation lasts for seconds": {
   "count": 1,
@@ -10375,7 +10453,7 @@
   "examples": [
    "Nightguard Reservation lasts for 5 seconds"
   ],
-  "name_zh_tw": "Nightguard Reservation lasts for # seconds"
+  "name_zh_tw": "夜卫保留持续 # 秒"
  },
  "enemies you kill inflict of their decay on another enemy within metres": {
   "count": 1,
@@ -10463,7 +10541,7 @@
   "examples": [
    "50% chance to Avoid being Stunned while Channelling"
   ],
-  "name_zh_tw": "引導施放時，有#%機率避免被暈眩"
+  "name_zh_tw": "引导时有 #% 几率避免被晕眩"
  },
  "mana cost efficiency of channelling skills": {
   "count": 1,
@@ -10474,7 +10552,7 @@
   "examples": [
    "25% increased Mana Cost Efficiency of Channelling Skills"
   ],
-  "name_zh_tw": "增加#%引導技能的魔力消耗效用"
+  "name_zh_tw": "吟唱技能的魔力消耗效能提高 #%"
  },
  "consuming redblade-forged causes a forged mirage to echo the strike": {
   "count": 1,
@@ -10542,16 +10620,16 @@
   ],
   "name_zh_tw": "已装备的胸甲每有 # 点能量护盾，符文结界上限 #"
  },
- "chosen skill runic ward cost efficiency and no reservation": {
+ "chosen skill runic ward cost efficiency and no base reservation": {
   "count": 1,
-  "parent": "chosen skill runic ward cost efficiency and no reservation",
+  "parent": "chosen skill runic ward cost efficiency and no base reservation",
   "kinds": {
    "increased": 1
   },
   "examples": [
-   "Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation"
+   "Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation"
   ],
-  "name_zh_tw": "所选技能的符文结界消耗效能提高 #%，且无保留"
+  "name_zh_tw": "所选技能的符文结界消耗效能提高 #%，且无基础保留"
  },
  "chance to gain a random elemental infusion when you use a mana flask": {
   "count": 1,
@@ -10652,6 +10730,17 @@
   ],
   "name_zh_tw": "若你在过去 # 秒内使用过生命药剂，击败敌人时回复生命上限的 #%"
  },
+ "all maximum elemental resistances": {
+  "count": 1,
+  "parent": "all maximum elemental resistances",
+  "kinds": {
+   "flat_percent": 1
+  },
+  "examples": [
+   "+1% to all Maximum Elemental Resistances"
+  ],
+  "name_zh_tw": "#% 元素抗性上限"
+ },
  "modifiers which add a percentage of maximum energy shield to your stun or ailment threshold add a percentage of maximum mana to your stun or ailment threshold instead": {
   "count": 1,
   "parent": "modifiers which add a percentage of maximum energy shield to your stun or ailment threshold add a percentage of maximum mana to your stun or ailment threshold instead",
@@ -10661,7 +10750,7 @@
   "examples": [
    "Modifiers which add a percentage of maximum Energy Shield to your Stun or Ailment Threshold add a percentage of maximum Mana to your Stun or Ailment Threshold instead"
   ],
-  "name_zh_tw": "會施加一定比例能量護盾至你的暈眩或異常狀態門檻的詞綴，會改為施加一定比例的最大魔力至你的暈眩或異常狀態門檻"
+  "name_zh_tw": "为你的晕眩或异常状态阈值添加能量护盾上限百分比的词缀，改为添加魔力上限百分比"
  },
  "damage per # of your lowest attribute": {
   "count": 1,
@@ -10892,7 +10981,7 @@
   "examples": [
    "Damage Penetrates 20% Elemental Resistances for each time you've used a Skill that Requires Glory in the past 6 seconds"
   ],
-  "name_zh_tw": "过去 # 秒内每使用一一次需要荣耀的技能时，伤害穿透 #% 的元素抗性"
+  "name_zh_tw": "过去 # 秒内每使用一次需要荣耀的技能时，伤害穿透 #% 的元素抗性"
  },
  "can instead consume of maximum mana to trigger charms with insufficient charges": {
   "count": 1,
@@ -11048,17 +11137,6 @@
   ],
   "name_zh_tw": "获得技能: 守焰者"
  },
- "all damage from hits contributes to chill magnitude": {
-  "count": 1,
-  "parent": "all damage",
-  "kinds": {
-   "text": 1
-  },
-  "examples": [
-   "All Damage from Hits Contributes to Chill Magnitude"
-  ],
-  "name_zh_tw": "击中造成的所有伤害作用于冰缓强度"
- },
  "maximum energy shield per # item armour on equipped helmet": {
   "count": 1,
   "parent": "maximum energy shield",
@@ -11101,7 +11179,7 @@
   "examples": [
    "25% increased Magnitude of Bleeding you inflict if you have consumed Bleeding Recently"
   ],
-  "name_zh_tw": "若你近期消耗了流血，即增加#%你施加的流血幅度"
+  "name_zh_tw": "若你近期内消耗过流血，你施加的流血强度提高 #%"
  },
  "remove shock on you when you use a mana flask": {
   "count": 1,
@@ -11519,7 +11597,7 @@
   "examples": [
    "Your next Strike Skill is Vampirically Boosted after using a Life Flask"
   ],
-  "name_zh_tw": "在使用生命藥劑後，你的下一次打擊會受到吸血強化"
+  "name_zh_tw": "使用一个生命药剂后，你的下一次打击技能获得血灵加持"
  },
  "enemies are intimidated for seconds when you immobilise them": {
   "count": 1,
@@ -11695,7 +11773,7 @@
   "examples": [
    "Slams have 25% chance to cause an additional Aftershock"
   ],
-  "name_zh_tw": "重擊擁有#%機率造成額外一次餘震"
+  "name_zh_tw": "猛击有 #% 的几率额外造成一次余震"
  },
  "on freezing enemies create chilled ground": {
   "count": 1,
@@ -11806,17 +11884,6 @@
    "+1 to Maximum Energy Shield per 8 Maximum Life"
   ],
   "name_zh_tw": "每 # 生命上限 # 能量护盾上限"
- },
- "mana cost efficiency while on low mana": {
-  "count": 1,
-  "parent": "mana cost efficiency",
-  "kinds": {
-   "increased": 1
-  },
-  "examples": [
-   "25% increased Mana Cost Efficiency while on Low Mana"
-  ],
-  "name_zh_tw": "在低魔时，魔力消耗效能提高 #%"
  },
  "apply critical weakness to enemies when consuming a mark on them": {
   "count": 1,
@@ -12291,38 +12358,16 @@
   ],
   "name_zh_tw": "近期每击败一个敌人，剑类技能效果区域提高 #%，上限为 #%"
  },
- "first trap: chance for damage with hits to be lucky": {
+ "critical damage bonus with traps": {
   "count": 1,
-  "parent": "first trap: chance",
+  "parent": "critical damage bonus",
   "kinds": {
-   "text": 1
+   "increased": 1
   },
   "examples": [
-   "First Trap: 11% chance for Damage with Hits to be Lucky"
+   "40% increased Critical Damage Bonus with Traps"
   ],
-  "name_zh_tw": "第一個陷阱：#%機率使擊中傷害很幸運"
- },
- "second trap: chance for damage with hits to be lucky": {
-  "count": 1,
-  "parent": "second trap: chance",
-  "kinds": {
-   "text": 1
-  },
-  "examples": [
-   "Second Trap: 33% chance for Damage with Hits to be Lucky"
-  ],
-  "name_zh_tw": "第二個陷阱：#%機率使擊中傷害很幸運"
- },
- "third trap: chance for damage with hits to be lucky": {
-  "count": 1,
-  "parent": "third trap: chance",
-  "kinds": {
-   "text": 1
-  },
-  "examples": [
-   "Third Trap: 66% chance for Damage with Hits to be Lucky"
-  ],
-  "name_zh_tw": "第三個陷阱：#%機率使擊中傷害很幸運"
+  "name_zh_tw": "陷阱的暴击伤害加成提高 #%"
  },
  "gain elemental archon after spending of your maximum mana": {
   "count": 1,
@@ -12344,7 +12389,7 @@
   "examples": [
    "Gain Onslaught when you use a Flask"
   ],
-  "name_zh_tw": "當你使用藥劑時獲得猛攻"
+  "name_zh_tw": "使用药剂时获得猛攻"
  },
  "remove poison on you when you use a life flask": {
   "count": 1,
@@ -12355,7 +12400,7 @@
   "examples": [
    "Remove Poison on you when you use a Life Flask"
   ],
-  "name_zh_tw": "當你使用魔力藥劑時移除中毒"
+  "name_zh_tw": "使用生命药剂时移除中毒"
  },
  "targets cursed by you have at least of life reserved": {
   "count": 1,
@@ -12553,7 +12598,7 @@
   "examples": [
    "Fragment Skills fire 3 additional Projectiles if no Fragments have been triggered Recently"
   ],
-  "name_zh_tw": "若近期沒有觸發任何碎片，碎片技能會發射#個額外投射物"
+  "name_zh_tw": "若近期没有被触发的碎片，碎片技能额外发射 # 个投射物"
  },
  "consume all rage when shapeshifting to human form to recover of maximum life per rage consumed": {
   "count": 1,
@@ -12641,7 +12686,7 @@
   "examples": [
    "Ignites you inflict spread to other Enemies that stay within 1.5 metres for 0.5 seconds"
   ],
-  "name_zh_tw": "你施加的點燃會擴散至在# 公尺內停留 # 秒的其他敵人"
+  "name_zh_tw": "你施加的点燃会扩散至在 # 米范围内停留 # 秒的其他敌人身上"
  },
  "double the number of your poisons that targets can be affected by at the same time": {
   "count": 1,
@@ -13015,7 +13060,7 @@
   "examples": [
    "Fragment Skills fire 1 additional Projectiles"
   ],
-  "name_zh_tw": "碎片技能會發射#個額外投射物"
+  "name_zh_tw": "碎片技能额外发射 # 个投射物"
  },
  "physical damage from hits taken as damage of a random element": {
   "count": 1,
@@ -13237,16 +13282,16 @@
   ],
   "name_zh_tw": "对中毒的敌人造成的点燃强度提高 #%"
  },
- "non-keystone passive skills in medium radius of allocated keystone passive skills can be allocated without being connected to your tree": {
+ "non-keystone passive skills in very large radius of allocated keystone passive skills can be allocated without being connected to your tree": {
   "count": 1,
-  "parent": "non-keystone passive skills in medium radius of allocated keystone passive skills can be allocated without being connected to your tree",
+  "parent": "non-keystone passive skills in very large radius of allocated keystone passive skills can be allocated without being connected to your tree",
   "kinds": {
    "text": 1
   },
   "examples": [
-   "Non-Keystone Passive Skills in Medium Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree"
+   "Non-Keystone Passive Skills in Very Large Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree"
   ],
-  "name_zh_tw": "已配置的钥石天赋的中等范围内的非钥石天赋无需连接到你的天赋树即可配置"
+  "name_zh_tw": "位于已配置的基石天赋极大范围内的非基石天赋，无需与天赋树相连即可配置"
  },
  "every rage also grants fire damage": {
   "count": 1,
@@ -13334,7 +13379,7 @@
   "examples": [
    "Your Companions use your Life Flasks when reaching Low Life"
   ],
-  "name_zh_tw": "你的盟友在達到貧血時會使用你的生命藥劑"
+  "name_zh_tw": "你的伙伴在低血时会使用你的生命药剂"
  },
  "leech life quickly": {
   "count": 1,
@@ -13378,7 +13423,7 @@
   "examples": [
    "You can use Grenade Skills with any Main Hand Martial Weapon"
   ],
-  "name_zh_tw": "你可以透過任意武器使用擲彈技能"
+  "name_zh_tw": "你可以用任意主手战斗武器使用榴弹技能"
  },
  "grenade skills require consuming mana flask charges": {
   "count": 1,
@@ -13389,7 +13434,7 @@
   "examples": [
    "Grenade Skills require consuming 10 Mana Flask charges"
   ],
-  "name_zh_tw": "擲彈技能會需求#魔力藥劑充能"
+  "name_zh_tw": "榴弹技能需要消耗 # 点魔力药剂充能"
  },
  "no inherent mana regeneration": {
   "count": 1,
@@ -13445,17 +13490,6 @@
    "10% increased Cast Speed while Chilled"
   ],
   "name_zh_tw": "冰缓时，施法速度提高 #%"
- },
- "movement speed penalty from using cold skills while moving": {
-  "count": 1,
-  "parent": "movement speed penalty",
-  "kinds": {
-   "reduced": 1
-  },
-  "examples": [
-   "5% reduced Movement Speed Penalty from using Cold Skills while moving"
-  ],
-  "name_zh_tw": "移动时使用冰霜技能的移动速度惩罚降低 #%"
  },
  "damage with crossbows for each type of ammunition fired in the past # seconds": {
   "count": 1,
@@ -13743,6 +13777,17 @@
   ],
   "name_zh_tw": "当在场的敌人具有弱点暴露时，技能速度提高 #%"
  },
+ "level of all fire skills": {
+  "count": 1,
+  "parent": "level of all fire skills",
+  "kinds": {
+   "flat": 1
+  },
+  "examples": [
+   "+1 to Level of all Fire Skills"
+  ],
+  "name_zh_tw": "所有火焰技能等级 #"
+ },
  "no inherent loss of rage": {
   "count": 1,
   "parent": "no inherent loss of rage",
@@ -13829,7 +13874,7 @@
   "examples": [
    "Recover 2% of maximum Mana on kill against enemies affected by Necrotic Poison"
   ],
-  "name_zh_tw": "擊殺被壞死劇毒影響的敵人時，恢復#%最大魔力"
+  "name_zh_tw": "击败受腐化毒素影响的敌人时，回复 #% 魔力上限"
  },
  "gain damage as extra fire damage while shapeshifted": {
   "count": 1,
@@ -14137,7 +14182,7 @@
   "examples": [
    "Traps Triggered by breaking Stealth gain bonuses based on order Triggered:"
   ],
-  "name_zh_tw": "由脫離潛行所觸發的的陷阱會根據其觸發的順序獲得加成："
+  "name_zh_tw": "因打破潜行状态而触发的陷阱会根据触发顺序获得加成："
  },
  "first trap: surpassing chance to rearm": {
   "count": 1,
@@ -14148,7 +14193,7 @@
   "examples": [
    "First Trap: +10% Surpassing chance to Rearm"
   ],
-  "name_zh_tw": "第一個陷阱：#%滿溢機率再次武裝"
+  "name_zh_tw": "第一个陷阱：重新武装的溢出几率 #%"
  },
  "second trap: surpassing chance to rearm": {
   "count": 1,
@@ -14159,7 +14204,7 @@
   "examples": [
    "Second Trap: +20% Surpassing chance to Rearm"
   ],
-  "name_zh_tw": "第二個陷阱：#%滿溢機率再次武裝"
+  "name_zh_tw": "第二个陷阱：重新武装的溢出几率 #%"
  },
  "third trap: surpassing chance to rearm": {
   "count": 1,
@@ -14170,7 +14215,7 @@
   "examples": [
    "Third Trap: +40% Surpassing chance to Rearm"
   ],
-  "name_zh_tw": "第三個陷阱：#%滿溢機率再次武裝"
+  "name_zh_tw": "第三个陷阱：重新武装的溢出几率 #%"
  },
  "grants skill: align fate": {
   "count": 1,
@@ -14269,7 +14314,7 @@
   "examples": [
    "You secretly entered the Lord's Labyrinth, taking its defences for your own:"
   ],
-  "name_zh_tw": "你秘密進入了帝王的迷宮，將其中的防禦工事佔為己用："
+  "name_zh_tw": "你偷偷潜入领主迷宫，并夺取了其防御为己所用："
  },
  "trigger dart traps when one of your hazards detonate": {
   "count": 1,
@@ -14546,6 +14591,17 @@
   ],
   "name_zh_tw": "装备手套时无视属性需求"
  },
+ "all damage from hits contributes to chill magnitude": {
+  "count": 1,
+  "parent": "all damage",
+  "kinds": {
+   "text": 1
+  },
+  "examples": [
+   "All Damage from Hits Contributes to Chill Magnitude"
+  ],
+  "name_zh_tw": "击中造成的所有伤害作用于冰缓强度"
+ },
  "all damage from hits contributes to shock chance": {
   "count": 1,
   "parent": "all damage",
@@ -14599,7 +14655,7 @@
   "examples": [
    "Unique Tamed Beasts have 30% increased movement speed"
   ],
-  "name_zh_tw": "传奇驯服野兽的增加移动速度 #%"
+  "name_zh_tw": "传奇驯服野兽的移动速度提高 #%"
  },
  "unique tamed beasts are possessed by random azmeri spirits, changing every seconds": {
   "count": 1,
@@ -14676,7 +14732,7 @@
   "examples": [
    "Create 3 Tempests with 40% less Durability"
   ],
-  "name_zh_tw": "Create # Tempests with #% less Durability"
+  "name_zh_tw": "创造 # 个耐久度总降 #% 的风暴"
  },
  "tempests no longer copy projectiles": {
   "count": 1,
@@ -14687,7 +14743,7 @@
   "examples": [
    "Tempests no longer copy Projectiles"
   ],
-  "name_zh_tw": "風暴無法複製投射物"
+  "name_zh_tw": "风暴无法复制投射物"
  },
  "allies in your presence glory generation": {
   "count": 1,
@@ -14808,7 +14864,7 @@
   "examples": [
    "Gain a Vivid Wisp for every 10 metres you move, up to a maximum of 3"
   ],
-  "name_zh_tw": "Gain a Vivid Wisp for every # metres you move, up to a maximum of #"
+  "name_zh_tw": "每移动 # 米，获得一个活性鬼灵，上限为 # 个"
  },
  "expend all vivid wisps to trigger vivid stampede when you attack": {
   "count": 1,
@@ -15169,7 +15225,7 @@
    "flat_percent": 1
   },
   "examples": [
-   "+1% to Maximum Resistances of each Elemental Damage Type you have been Hit with Recently"
+   "+2% to Maximum Resistances of each Elemental Damage Type you have been Hit with Recently"
   ],
   "name_zh_tw": "近期受到的每种元素伤害击中使你的抗性上限 #%"
  },
@@ -15325,7 +15381,7 @@
   "examples": [
    "You Recoup 10% of damage taken by your Shades as Life"
   ],
-  "name_zh_tw": "你會補償等同於#%由你幽影承受的傷害為生命"
+  "name_zh_tw": "你会将你的幽影所受伤害的 #% 吸纳为生命"
  },
  "gain deflection rating from armour": {
   "count": 1,
@@ -15996,7 +16052,7 @@
   "examples": [
    "First Trap: 50% increased Damage"
   ],
-  "name_zh_tw": "第一個陷阱：增加#%傷害"
+  "name_zh_tw": "第一个陷阱：伤害提高 #%"
  },
  "second trap: immobilisation buildup": {
   "count": 1,
@@ -16007,7 +16063,7 @@
   "examples": [
    "Second Trap: 50% increased Immobilisation Buildup"
   ],
-  "name_zh_tw": "第二個陷阱：增加#%禁錮累積"
+  "name_zh_tw": "第二个陷阱：不可移动积蓄值提高 #%"
  },
  "third trap: magnitude of non-damaging ailments": {
   "count": 1,
@@ -16018,7 +16074,7 @@
   "examples": [
    "Third Trap: 50% increased Magnitude of Non-Damaging Ailments"
   ],
-  "name_zh_tw": "第三個陷阱：增加#%非傷害型異常狀態的幅度"
+  "name_zh_tw": "第三个陷阱：非伤害性异常状态强度提高 #%"
  },
  "armour if you've hit an enemy with a melee attack recently": {
   "count": 1,
@@ -16051,7 +16107,7 @@
   "examples": [
    "Exposure you inflict does not expire on Enemies affected by an Elemental Ailment"
   ],
-  "name_zh_tw": "你施加在已受元素異常狀態影響敵人的曝曬不會消逝"
+  "name_zh_tw": "你施加在受到元素异常状态影响的敌人身上的曝露不会消减"
  },
  "gain damage as extra cold damage while on chilled ground": {
   "count": 1,
@@ -16183,7 +16239,7 @@
   "examples": [
    "5% of Physical Damage prevented Recouped as Energy Shield per monster Power"
   ],
-  "name_zh_tw": null
+  "name_zh_tw": "每点敌人威力值使被阻挡的物理伤害的 #% 吸纳为能量护盾"
  },
  "you cannot recover energy shield from regeneration": {
   "count": 1,
@@ -16238,7 +16294,7 @@
   "examples": [
    "1% Increased Blind Effect per Darkness spent in the last 8 seconds up to 30%"
   ],
-  "name_zh_tw": "#% Increased Blind Effect per Darkness spent in the last # seconds up to #%"
+  "name_zh_tw": "过去 # 秒内每消耗一点黑暗，致盲效果提高 #%，最多提高 #%"
  },
  "chaos damage per darkness spent in the last # seconds up to #%": {
   "count": 1,
@@ -16249,7 +16305,7 @@
   "examples": [
    "1% Increased Chaos Damage per Darkness spent in the last 8 seconds up to 30%"
   ],
-  "name_zh_tw": "#% Increased Chaos Damage per Darkness spent in the last # seconds up to #%"
+  "name_zh_tw": "过去 # 秒内每消耗一点黑暗，混沌伤害提高 #%，最多提高 #%"
  },
  "attacks gain added physical damage equal to of their life cost": {
   "count": 1,
@@ -16260,7 +16316,7 @@
   "examples": [
    "Attacks gain added Physical damage equal to 15% of their Life Cost"
   ],
-  "name_zh_tw": "攻擊獲得等同於#%其生命消耗的附加物理傷害"
+  "name_zh_tw": "攻击获得等同于生命消耗 #% 的附加物理伤害"
  },
  "using a mana flask grants guard equal to of flask's recovery amount for seconds": {
   "count": 1,
@@ -16271,7 +16327,7 @@
   "examples": [
    "Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds"
   ],
-  "name_zh_tw": "使用魔力藥劑時賦予等同於該藥劑恢復量#%的保護，持續#秒"
+  "name_zh_tw": "使用魔力药剂时，获得等同于药剂回复量 #% 的防卫，持续 # 秒"
  },
  "gain an additional weapon set": {
   "count": 1,
@@ -16282,7 +16338,7 @@
   "examples": [
    "Gain an additional Weapon Set"
   ],
-  "name_zh_tw": null
+  "name_zh_tw": "获得一个额外的武器组"
  },
  "select free weapon mastery for each weapon set": {
   "count": 1,
@@ -16293,7 +16349,7 @@
   "examples": [
    "Select 1 free Weapon Mastery for each Weapon Set"
   ],
-  "name_zh_tw": "每組武器套裝能選擇 # 個免費的武器精通"
+  "name_zh_tw": "每个武器组可免费选择 # 项武器专精"
  },
  "defend with of armour while not on low energy shield": {
   "count": 1,
@@ -16491,7 +16547,7 @@
   "examples": [
    "You have no Mana"
   ],
-  "name_zh_tw": "You have no Mana"
+  "name_zh_tw": "你不具有魔力"
  },
  "totems' action speed cannot be modified to below base value": {
   "count": 1,
@@ -16623,7 +16679,7 @@
   "examples": [
    "40% increased Mana Regeneration Rate while on Full Life"
   ],
-  "name_zh_tw": "满魔时魔力再生率提高 #%"
+  "name_zh_tw": "满血时魔力再生率提高 #%"
  },
  "lose maximum life and energy shield when you use a chaos skill": {
   "count": 1,
@@ -16896,7 +16952,7 @@
    "text": 1
   },
   "examples": [
-   "Skills which Throw Traps have +1 Cooldown Use"
+   "Skills which Throw Traps have +1 Cooldown use"
   ],
   "name_zh_tw": "陷阱投掷技能 # 冷却时间次数"
  },
@@ -17008,7 +17064,7 @@
   "examples": [
    "Minions Gain 20% of Elemental Damage as Extra Chaos Damage"
   ],
-  "name_zh_tw": "召唤生物获得额外混沌伤害，其数值等同于元素伤害的 #%"
+  "name_zh_tw": "召唤生物获得等同于#%元素伤害的额外混沌伤害"
  },
  "stun threshold for each time you've been stunned recently": {
   "count": 1,
@@ -17052,7 +17108,7 @@
   "examples": [
    "Increases and Reductions to Mana Regeneration Rate also apply to amount of Mana Recovered by Flasks"
   ],
-  "name_zh_tw": "對魔力回復的增減同時套用至藥劑的魔力恢復量"
+  "name_zh_tw": "魔力回复速度的提高和降低同样作用于使用药剂回复魔力的数值"
  },
  "your molten fissures aftershock every seconds": {
   "count": 1,
@@ -17094,7 +17150,7 @@
    "flat_percent": 1
   },
   "examples": [
-   "Enemies Ignited by you have -5% to Fire Resistance"
+   "Enemies Ignited by you have -15% to Fire Resistance"
   ],
   "name_zh_tw": "被你点燃的敌人 #% 火焰抗性"
  },
@@ -17129,7 +17185,7 @@
   "examples": [
    "Deal 20% more Damage for 8 seconds when you are Hit by an Enemy when on Low Life"
   ],
-  "name_zh_tw": "當你處於貧血時被敵人擊中，在 # 秒內造成 #%更多傷害"
+  "name_zh_tw": "处于低血状态时，受到敌人击中后，造成的伤害总增 #%，持续#秒"
  },
  "electrocute you inflict with hazards can be consumed an additional time": {
   "count": 1,
@@ -17206,7 +17262,7 @@
   "examples": [
    "You can equip a Wand while wielding a Bow"
   ],
-  "name_zh_tw": "你可以在裝備一把弓時裝備一根法杖"
+  "name_zh_tw": "持有弓类时可装备法杖"
  },
  "bonuses gained from equipped wand": {
   "count": 1,
@@ -17217,7 +17273,7 @@
   "examples": [
    "50% less bonuses gained from Equipped Wand"
   ],
-  "name_zh_tw": "#%更少來自裝備法杖的加成"
+  "name_zh_tw": "已装备法杖获得的加成总降 #%"
  },
  "life and mana regeneration rate for each minion in your presence, up to a maximum of #%": {
   "count": 1,
@@ -17250,7 +17306,7 @@
   "examples": [
    "When you have both Champion of Sarn and Champion of Theopolis become a Master of the Arena for 20 seconds instead"
   ],
-  "name_zh_tw": "當你同時為薩恩之冠和費歐普羅斯之冠時，改為成為競技場主宰，持續#秒"
+  "name_zh_tw": "同时拥有萨恩冠军和费欧普罗斯冠军时，改为成为决战宗师，持续 # 秒"
  },
  "gain elemental damage as extra lightning damage": {
   "count": 1,
@@ -17635,7 +17691,7 @@
   "examples": [
    "Can Allocate Passive Skills from the Warrior's starting point"
   ],
-  "name_zh_tw": "Can Allocate Passive Skills from the Warrior's starting point"
+  "name_zh_tw": "可以从战士的起点配置天赋技能"
  },
  "stun buildup with critical hits": {
   "count": 1,
@@ -17787,9 +17843,9 @@
    "text": 1
   },
   "examples": [
-   "Non-Instant Skills with Cooldowns have +1 Cooldown Use"
+   "Non-Instant Skills with Cooldowns have +1 Cooldown use"
   ],
-  "name_zh_tw": "有冷卻時間的非瞬發技能有#次冷卻使用次數"
+  "name_zh_tw": "非立即生效的冷却技能的冷却使用次数 #"
  },
  "inherent bonuses gained from attributes are doubled": {
   "count": 1,
@@ -17811,7 +17867,7 @@
   "examples": [
    "Adapt to the highest Elemental Damage Type of each Hit you take"
   ],
-  "name_zh_tw": "根據承受的每一擊中適應最高的元素傷害種類"
+  "name_zh_tw": null
  },
  "elemental damage taken": {
   "count": 1,
@@ -17910,7 +17966,7 @@
   "examples": [
    "Sacrifice 5% of maximum Energy Shield when you Cast a Spell"
   ],
-  "name_zh_tw": "當你施放法術時，犧牲#%最大能量護盾"
+  "name_zh_tw": "你施放法术时，献祭能量护盾上限的 #%"
  },
  "spells for which this sacrifice was fully made damage": {
   "count": 1,
@@ -17921,7 +17977,7 @@
   "examples": [
    "Spells for which this Sacrifice was fully made deal 30% more Damage"
   ],
-  "name_zh_tw": "Spells for which this Sacrifice was fully made deal #% more Damage"
+  "name_zh_tw": "完全献祭后，该法术造成的伤害总增 #%"
  },
  "accuracy rating while surrounded": {
   "count": 1,
@@ -18020,7 +18076,7 @@
   "examples": [
    "Withered you inflict also increases Chaos Hit Damage Taken"
   ],
-  "name_zh_tw": "你所施加的凋零同時會增加承受的擊中混沌傷害"
+  "name_zh_tw": "你施加的死亡凋零也会提高承受的混沌击中伤害"
  },
  "you deal no damage over time": {
   "count": 1,
@@ -18031,7 +18087,7 @@
   "examples": [
    "You deal no Damage over Time"
   ],
-  "name_zh_tw": "你無法造成持續傷害"
+  "name_zh_tw": "你无法造成持续伤害"
  },
  "every third slam skill that doesn't create fissures which you use yourself causes additional aftershocks ahead and to each side of the initial area": {
   "count": 1,
@@ -18185,7 +18241,7 @@
   "examples": [
    "Mana Flask Effects are not removed when Unreserved Mana is Filled if used while on Low Mana"
   ],
-  "name_zh_tw": "若在貧魔狀態下使用，魔力藥劑的效果不會於未保留的魔力被填滿時移除"
+  "name_zh_tw": "若在低魔时使用，未保留的魔力全满时不移除魔力药剂效果"
  },
  "mana flasks gain charges per second while they have less than charges": {
   "count": 1,
@@ -18196,7 +18252,7 @@
   "examples": [
    "Mana Flasks gain 0.5 charges per Second while they have less than 10 charges"
   ],
-  "name_zh_tw": "若魔力藥劑擁有少於#個充能，則每秒獲得#充能"
+  "name_zh_tw": "魔力药剂在充能少于 # 时，每秒获得 # 点充能"
  },
  "debuffs inflicted by hazards slow magnitude": {
   "count": 1,
@@ -18636,7 +18692,7 @@
   "examples": [
    "Your Totems grant Onslaught to allies in their Presence if they have been Summoned for 4 seconds"
   ],
-  "name_zh_tw": "若你的圖騰已被召喚超過#秒，其會賦予其存在範圍內的友方猛攻"
+  "name_zh_tw": "若你的图腾已被召唤 # 秒，则会使在场的友军获得猛攻"
  },
  "life regeneration rate while moving": {
   "count": 1,
@@ -18669,7 +18725,7 @@
   "examples": [
    "Elemental Damage also Contributes to Bleeding Magnitude"
   ],
-  "name_zh_tw": "元素傷害也會貢獻至流血幅度"
+  "name_zh_tw": "元素伤害也作用于流血强度"
  },
  "immune to corrupted blood": {
   "count": 1,
@@ -18702,7 +18758,7 @@
   "examples": [
    "Gain 15% of Damage as Extra Fire Damage while on Ignited Ground"
   ],
-  "name_zh_tw": "在点燃地面上时获得额外火焰伤害，相当于伤害的 #%"
+  "name_zh_tw": "在点燃地面上时获得等同于#%伤害的额外火焰伤害"
  },
  "skills gain glory every seconds for each rare or unique monster in your presence": {
   "count": 1,
@@ -18946,6 +19002,17 @@
   ],
   "name_zh_tw": "获得技能: 不羁化身"
  },
+ "cast speed per spell echoed recently, up to #%": {
+  "count": 1,
+  "parent": "cast speed",
+  "kinds": {
+   "increased": 1
+  },
+  "examples": [
+   "6% increased Cast Speed per Spell Echoed Recently, up to 30%"
+  ],
+  "name_zh_tw": "近期法术每回响一次，施法速度提高 #%，最多提高 #%"
+ },
  "skills consuming heat gain of damage as extra fire damage": {
   "count": 1,
   "parent": "skills consuming heat gain of damage as extra fire damage",
@@ -19010,7 +19077,7 @@
   "examples": [
    "Can Attack as though using a Quarterstaff while both of your hand slots are empty"
   ],
-  "name_zh_tw": "当你的手部栏位为空时，可视为使用节杖攻击"
+  "name_zh_tw": "当你的武器栏位为空时，可视为使用节杖攻击"
  },
  "unarmed attacks that would use an equipped quarterstaff's damage have:": {
   "count": 1,

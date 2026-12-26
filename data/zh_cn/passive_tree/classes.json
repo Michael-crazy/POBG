@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "source_url": "https://poe2db.tw/data/passive-skill-tree/1.0/data_cn.json",
-  "fetched_at": "2026-12-22T03:06:19.798556+00:00",
+  "fetched_at": "2026-12-26T15:09:42.045782+00:00",
   "points": {
     "passive": 123,
     "ascendancy": 8
@@ -74,13 +74,13 @@
         {
           "id": "Duelist1",
           "name": "Master at Arms",
-          "name_zh_tw": "萬兵之主",
+          "name_zh_tw": "武器大师",
           "pob_id": "Duelist1"
         },
         {
           "id": "Duelist2",
           "name": "Knight",
-          "name_zh_tw": "斷罪驍騎",
+          "name_zh_tw": "骑士",
           "pob_id": "Duelist2"
         }
       ],
@@ -104,7 +104,7 @@
         {
           "id": "Shadow2",
           "name": "Infiltrator",
-          "name_zh_tw": "潛伏者",
+          "name_zh_tw": "潜行者",
           "pob_id": "Shadow2"
         }
       ],

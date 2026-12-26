@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-22T03:07:04.345853+00:00",
+ "fetched_at": "2026-12-26T15:10:54.188425+00:00",
  "pages": [
   {
    "slug": "Claws",
@@ -55,7 +55,10 @@
     "Plate_Piercer",
     "Spectral_Kris",
     "Storm_Dagger",
-    "Winged_Dagger"
+    "Winged_Dagger",
+    "Runeforged_Glass_Shank",
+    "Runeforged_Crone_Knife",
+    "Runeforged_Bloodletting_Dagger"
    ],
    "url_en": "https://poe2db.tw/us/Daggers",
    "url_zh_tw": "https://poe2db.tw/cn/Daggers"
@@ -123,7 +126,10 @@
     "Imperial_Sword",
     "Vampiric_Sword",
     "Temporal_Blade",
-    "Golden_Blade"
+    "Golden_Blade",
+    "Runeforged_Shortsword",
+    "Runeforged_Shortsword",
+    "Runeforged_Sanctuary_Sword"
    ],
    "url_en": "https://poe2db.tw/us/One_Hand_Swords",
    "url_zh_tw": "https://poe2db.tw/cn/One_Hand_Swords"
@@ -426,6 +432,7 @@
     "Runemastered_Vampiric_Longsword",
     "Runemastered_Vampiric_Longsword",
     "Runemastered_Vampiric_Longsword",
+    "Runeforged_Arced_Blade",
     "Runeforged_Arced_Blade"
    ],
    "url_en": "https://poe2db.tw/us/Two_Hand_Swords",
@@ -592,6 +599,7 @@
     "Runeforged_Dyad_Crossbow",
     "Runemastered_Dyad_Crossbow",
     "Runeforged_Bombard_Crossbow",
+    "Runeforged_Piercing_Crossbow",
     "Stout_Crossbow",
     "Engraved_Crossbow",
     "Flexed_Crossbow",
@@ -762,7 +770,8 @@
     "Runemastered_Ridged_Buckler",
     "Runemastered_Spiked_Buckler",
     "Runemastered_Ornate_Buckler",
-    "Runemastered_Array_Buckler"
+    "Runemastered_Array_Buckler",
+    "Runemastered_Laminate_Buckler"
    ],
    "url_en": "https://poe2db.tw/us/Bucklers",
    "url_zh_tw": "https://poe2db.tw/cn/Bucklers"
@@ -951,7 +960,8 @@
     "Runemastered_Emblem_Crest_Shield",
     "Runemastered_Jingling_Crest_Shield",
     "Runemastered_Omen_Crest_Shield",
-    "Runemastered_Intricate_Crest_Shield"
+    "Runemastered_Intricate_Crest_Shield",
+    "Runemastered_Deified_Crest_Shield"
    ],
    "url_en": "https://poe2db.tw/us/Crest_Shields",
    "url_zh_tw": "https://poe2db.tw/cn/Crest_Shields"
@@ -1078,7 +1088,8 @@
     "Runemastered_Maraketh_Cuirass",
     "Runemastered_Steel_Plate",
     "Runemastered_Full_Plate",
-    "Runemastered_Vaal_Cuirass"
+    "Runemastered_Vaal_Cuirass",
+    "Runemastered_Chieftain_Cuirass"
    ],
    "url_en": "https://poe2db.tw/us/Body_Armours_str",
    "url_zh_tw": "https://poe2db.tw/cn/Body_Armours_str"
@@ -1130,6 +1141,7 @@
     "Runeforged_Smuggler_Coat",
     "Runeforged_Strider_Vest",
     "Runeforged_Hardleather_Coat",
+    "Runeforged_Exquisite_Vest",
     "Runeforged_Belted_Coat",
     "Runeforged_Adorned_Coat",
     "Runeforged_Layered_Vest",
@@ -1300,7 +1312,10 @@
     "Runemastered_Scale_Mail",
     "Runemastered_Knight_Armour",
     "Runemastered_Ancestral_Mail",
-    "Runemastered_Heroic_Armour"
+    "Runemastered_Heroic_Armour",
+    "Runemastered_Maji_Platemail",
+    "Runemastered_Lamellar_Mail",
+    "Runemastered_Gladiator_Armour"
    ],
    "url_en": "https://poe2db.tw/us/Body_Armours_str_dex",
    "url_zh_tw": "https://poe2db.tw/cn/Body_Armours_str_dex"
@@ -1415,7 +1430,6 @@
     "Falconers_Jacket",
     "Austere_Garb",
     "Primal_Markings",
-    "Runeforged_Exquisite_Vest",
     "Runeforged_Hermit_Garb",
     "Runeforged_Waxed_Jacket",
     "Runeforged_Marabout_Garb",
@@ -1444,9 +1458,10 @@
     "Runemastered_Wayfarer_Jacket",
     "Runemastered_Anchorite_Garb",
     "Runemastered_Scalpers_Jacket",
-    "Runemastered_Torment_Jacket",
+    "Runemastered_Reckoner_Jacket",
     "Runemastered_Assassin_Garb",
-    "Runemastered_Primal_Markings"
+    "Runemastered_Primal_Markings",
+    "Runemastered_Ascetic_Garb"
    ],
    "url_en": "https://poe2db.tw/us/Body_Armours_dex_int",
    "url_zh_tw": "https://poe2db.tw/cn/Body_Armours_dex_int"
@@ -1519,7 +1534,9 @@
     "Runemastered_Iron_Greaves",
     "Runemastered_Bronze_Greaves",
     "Runemastered_Trimmed_Greaves",
-    "Runemastered_Stone_Greaves"
+    "Runemastered_Stone_Greaves",
+    "Runemastered_Reefsteel_Greaves",
+    "Runemastered_Monument_Greaves"
    ],
    "url_en": "https://poe2db.tw/us/Boots_str",
    "url_zh_tw": "https://poe2db.tw/cn/Boots_str"
@@ -1657,7 +1674,8 @@
     "Runemastered_Mail_Sabatons",
     "Runemastered_Braced_Sabatons",
     "Runemastered_Stacked_Sabatons",
-    "Runemastered_Covered_Sabatons"
+    "Runemastered_Covered_Sabatons",
+    "Runemastered_Bold_Sabatons"
    ],
    "url_en": "https://poe2db.tw/us/Boots_str_dex",
    "url_zh_tw": "https://poe2db.tw/cn/Boots_str_dex"
@@ -1739,7 +1757,8 @@
     "Runeforged_Daggerfoot_Shoes",
     "Runemastered_Threaded_Shoes",
     "Runemastered_Hunting_Shoes",
-    "Runemastered_Velour_Shoes"
+    "Runemastered_Velour_Shoes",
+    "Runemastered_Frayed_Shoes"
    ],
    "url_en": "https://poe2db.tw/us/Boots_dex_int",
    "url_zh_tw": "https://poe2db.tw/cn/Boots_dex_int"
@@ -1788,7 +1807,8 @@
     "Runemastered_Tempered_Mitts",
     "Runemastered_Bolstered_Mitts",
     "Runemastered_Moulded_Mitts",
-    "Runemastered_Titan_Mitts"
+    "Runemastered_Titan_Mitts",
+    "Runemastered_Destroyer_Mitts"
    ],
    "url_en": "https://poe2db.tw/us/Gloves_str",
    "url_zh_tw": "https://poe2db.tw/cn/Gloves_str"
@@ -2016,7 +2036,8 @@
     "Runemastered_Spiral_Wraps",
     "Runemastered_Buckled_Wraps",
     "Runemastered_Furtive_Wraps",
-    "Runemastered_Utility_Wraps"
+    "Runemastered_Utility_Wraps",
+    "Runemastered_Spiral_Wraps"
    ],
    "url_en": "https://poe2db.tw/us/Gloves_dex_int",
    "url_zh_tw": "https://poe2db.tw/cn/Gloves_dex_int"
@@ -2073,7 +2094,8 @@
     "Runemastered_Spired_Greathelm",
     "Runemastered_Elite_Greathelm",
     "Runemastered_Warrior_Greathelm",
-    "Runemastered_Fierce_Greathelm"
+    "Runemastered_Fierce_Greathelm",
+    "Runemastered_Goliath_Greathelm"
    ],
    "url_en": "https://poe2db.tw/us/Helmets_str",
    "url_zh_tw": "https://poe2db.tw/cn/Helmets_str"
@@ -2245,7 +2267,8 @@
     "Runemastered_Cowled_Helm",
     "Runemastered_Shielded_Helm",
     "Runemastered_Decorated_Helm",
-    "Runemastered_Ancient_Visor"
+    "Runemastered_Ancient_Visor",
+    "Runemastered_Closed_Helm"
    ],
    "url_en": "https://poe2db.tw/us/Helmets_str_dex",
    "url_zh_tw": "https://poe2db.tw/cn/Helmets_str_dex"
@@ -2300,7 +2323,8 @@
     "Runemastered_Spiritbone_Crown",
     "Runemastered_Spiritbone_Crown",
     "Runemastered_Spiritbone_Crown",
-    "Runemastered_Tenebrous_Crown"
+    "Runemastered_Tenebrous_Crown",
+    "Runemastered_Lavish_Crown"
    ],
    "url_en": "https://poe2db.tw/us/Helmets_str_int",
    "url_zh_tw": "https://poe2db.tw/cn/Helmets_str_int"
@@ -2352,7 +2376,8 @@
     "Runemastered_Veiled_Mask",
     "Runemastered_Tribal_Mask",
     "Runemastered_Solid_Mask",
-    "Runemastered_Death_Mask"
+    "Runemastered_Death_Mask",
+    "Runemastered_Shaded_Mask"
    ],
    "url_en": "https://poe2db.tw/us/Helmets_dex_int",
    "url_zh_tw": "https://poe2db.tw/cn/Helmets_dex_int"
@@ -2384,6 +2409,8 @@
     "Portent_Amulet",
     "Absent_Amulet",
     "Corona_Amulet",
+    "Enriched_Crimson_Amulet",
+    "Enriched_Bloodstone_Amulet",
     "Dusk_Amulet",
     "Gloam_Amulet",
     "Penumbra_Amulet",
@@ -2510,7 +2537,7 @@
   {
    "slug": "Charms",
    "label": "Charms",
-   "label_zh_tw": "Charms",
+   "label_zh_tw": "咒符",
    "group": "charm",
    "attributes": [],
    "bases": [
